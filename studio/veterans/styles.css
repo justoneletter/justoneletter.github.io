@@ -533,3 +533,23 @@ code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--
 .help-card .cite + .cite { margin-top: var(--s-2); }
 .help-card.is-recommended { box-shadow: var(--shadow-lg); }
 .help-card [hidden] { display: none !important; }
+
+/* The original field-guide art and typography, carried into the full navigator. */
+@font-face { font-family: "Field"; src: url("assets/display.woff") format("woff"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Field"; src: url("assets/display-italic.woff") format("woff"); font-style: italic; font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Instrument"; src: url("assets/sans.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+:root { --font-display: "Field", Georgia, serif; --font-sans: "Instrument", system-ui, sans-serif; --bg: #f6f5f0; --surface: #fffefa; --bg-tint: #eceee7; }
+[data-theme="dark"] { --bg: #0d171c; --surface: #14262c; --bg-tint: #132329; }
+.hero { color: #f4f6ef; background: #193b3c; }
+.hero::before { background: linear-gradient(90deg, #102d30f5 0%, #102d30d9 38%, #102d3070 100%), url("assets/alpine-trail.webp") center 52% / cover no-repeat; }
+.hero::after { display: none; }
+.hero-title, .hero-title em, .hero > .container > .hero-grid > div > .lede { color: #f4f6ef; }
+.hero-title em { color: #c8e9d1; }
+.hero .preview { color: var(--text); background: var(--surface); }
+.hero-visual figcaption { color: #f4f6ef; }
+.hero-actions .btn:not(.btn-primary) { color: #f4f6ef; border-color: #b3c8c2; background: #193b3c; }
+.hero-actions .btn-primary { background: #dcece1; color: #173d35; }
+.hero-actions .btn-primary:hover { background: #fff; }
+.hero .pill-note { background: #142f34; color: #edf4ed; border-color: #849f96; }
+@media (max-width: 767px) { .hero::before { background: linear-gradient(#102d30d9, #102d30ed), url("assets/alpine-trail.webp") center / cover no-repeat; } }
+@media print { .hero { background: white; color: black; } .hero::before { display: none; } .hero-title, .hero-title em, .hero > .container > .hero-grid > div > .lede { color: black; } }
