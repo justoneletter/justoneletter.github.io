@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const {pension,shift}=require('./app.js');assert.equal(pension(5000,20,'high3'),2500);assert.equal(pension(5000,20,'brs'),2000);assert.equal(shift('2027-09-30',-180),'2027-04-03');assert.equal(shift('2027-09-30',-90),'2027-07-02');console.log('Four assertions passed');
