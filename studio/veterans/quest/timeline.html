@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070b13">
+<title>Transition timeline — After the Uniform</title>
+<meta name="description" content="Transition deadlines counted back from your separation date.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="journey.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark"><svg class="i i-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span><span class="brand-name">After the Uniform <span>· Just One Letter</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="benefits.html">Benefits</a><a href="calculators.html">Calculators</a><a href="timeline.html" aria-current="page">Timeline</a><a href="states.html">States</a><a href="sources.html">Sources</a></nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="i i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><svg class="i i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="page-hero"><div class="container narrow">
+  <p class="eyebrow">Transition timeline</p>
+  <h1 class="display h1">Your deadlines, counted back from day one.</h1>
+  <p class="lede">Enter your separation or retirement date. Dated milestones come from law or official program rules. Resolve each step when it is done or does not apply; use the undated checklist if you do not have a transition date.</p>
+</div></section>
+<section class="section"><div class="container narrow">
+  <form id="tl-form" class="card" novalidate>
+    <div class="form-row">
+      <div class="field"><label class="label" for="sep-date">Separation or retirement date</label><input class="input" type="date" id="sep-date" name="date" required></div>
+      <div class="field"><label class="label" for="sep-type">Type</label><select class="select" id="sep-type" name="type"><option value="separation">Separation</option><option value="retirement">Retirement</option></select></div>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">Generate timeline <svg class="i i-arrow i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+  </form>
+  <div id="timeline" aria-live="polite"></div>
+  <div class="card card-flat stack" id="checklist">
+    <h2 class="h3">Planning checklist (no fixed legal deadline)</h2>
+    <ul class="privacy-points">
+      <li><svg class="i i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Request complete copies of your service treatment and personnel records.</span></li>
+      <li><svg class="i i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Complete your separation health assessment and any required physicals.</span></li>
+      <li><svg class="i i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>If retiring, make your SBP election with your spouse before your retirement date.</span></li>
+      <li><svg class="i i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Plan terminal leave and household goods shipment with your command and transportation office.</span></li>
+      <li><svg class="i i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Review your DD214 draft carefully; after separation, update DEERS and choose health coverage.</span></li>
+    </ul>
+    <p class="subtle">Requirements vary by branch, component and circumstances. Confirm with your installation TAP office.</p>
+  </div>
+  <div class="stack"><p class="cite"><svg class="i i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Source: <a href="https://uscode.house.gov/us/usc/119-142/t10/s1142/" rel="noopener noreferrer" target="_blank">10 U.S.C. § 1142 — Preseparation counseling<span class="sr-only"> (opens official site in a new tab)</span></a> · Reviewed 2026-11-28</span></p><p class="cite"><svg class="i i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Source: <a href="https://www.va.gov/disability/how-to-file-claim/when-to-file/pre-discharge-claim/" rel="noopener noreferrer" target="_blank">VA.gov — Benefits Delivery at Discharge (BDD) program<span class="sr-only"> (opens official site in a new tab)</span></a> · Reviewed 2026-11-28</span></p><p class="cite"><svg class="i i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Source: <a href="https://www.tricare.mil/Plans/SpecialPrograms/TAMP" rel="noopener noreferrer" target="_blank">TRICARE — Transitional Assistance Management Program<span class="sr-only"> (opens official site in a new tab)</span></a> · Reviewed 2026-11-28</span></p></div>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="stack">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="i i-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span><span class="brand-name">After the Uniform</span></a>
+      <p class="small">An independent, free resource from Just One Letter. Not affiliated with or endorsed by VA, DoD, or any government agency. Estimates only — agencies decide eligibility and amounts. Content last reviewed November 28, 2026.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer"><a href="sources.html">Sources</a><a href="index.html#privacy">Privacy</a><a href="https://www.va.gov/" rel="noopener noreferrer">VA.gov</a><a href="https://www.veteranscrisisline.net/" rel="noopener noreferrer">Veterans Crisis Line: dial 988, press 1</a></nav>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
+<script src="data.js"></script><script src="js/icons.js"></script><script src="js/app.js"></script><script src="js/journey-model.js"></script><script src="js/journey.js"></script><script src="js/timeline.js"></script>
+</body>
+</html>
