@@ -233,6 +233,7 @@ body.nav-open { overflow: hidden; }
 .chip:hover { border-color: var(--border-strong); color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .chip .count { font-size: var(--fs-xs); opacity: .7; font-variant-numeric: tabular-nums; }
+:root:not([data-theme="dark"]) .chip .count { opacity: .85; } /* light theme: keeps count text above 4.5:1 (WCAG AA) */
 
 /* ---------- Forms ---------- */
 .field { display: grid; gap: var(--s-2); }
