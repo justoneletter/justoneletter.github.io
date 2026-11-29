@@ -1,19 +1,19 @@
-/* States: accessible tabs (arrow keys), preselect the state saved in the on-device profile. */
+/* States: one picker for every state, DC and territory. Without JavaScript every panel stays visible.
+ * Opens the state in the URL hash (states.html#TX), else the state saved in the on-device profile. */
 "use strict";
 (function () {
-  const tabs = $$('[role="tab"]'); if (!tabs.length) return;
-  function select(tab, focus) {
-    tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !on; });
-    if (focus) tab.focus();
+  const pick = $("#state-pick"); if (!pick) return;
+  const panels = $$(".state-panel"), empty = $("#state-empty");
+  const codes = panels.map(p => p.dataset.state);
+  $("#state-picker").hidden = false;
+  function show(code, push) {
+    const ok = codes.includes(code);
+    panels.forEach(p => { p.hidden = p.dataset.state !== code; });
+    empty.hidden = ok; pick.value = ok ? code : "";
+    if (push) history.replaceState(null, "", location.pathname + location.search + (ok ? "#" + code : ""));
   }
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => select(t));
-    t.addEventListener("keydown", e => {
-      const k = e.key; let j = null;
-      if (k === "ArrowRight") j = (i + 1) % tabs.length; else if (k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length; else if (k === "Home") j = 0; else if (k === "End") j = tabs.length - 1;
-      if (j !== null) { e.preventDefault(); select(tabs[j], true); }
-    });
-  });
-  const st = loadProfile().state; const pre = st && $("#tab-" + st);
-  if (pre) select(pre);
+  pick.addEventListener("change", () => show(pick.value, true));
+  const fromHash = () => location.hash.slice(1).toUpperCase();
+  window.addEventListener("hashchange", () => { if (codes.includes(fromHash())) show(fromHash()); });
+  show(codes.includes(fromHash()) ? fromHash() : loadProfile().state);
 })();

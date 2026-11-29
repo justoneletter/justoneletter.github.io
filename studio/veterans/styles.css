@@ -554,3 +554,7 @@ code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--
 .hero .pill-note { background: #142f34; color: #edf4ed; border-color: #849f96; }
 @media (max-width: 767px) { .hero::before { background: linear-gradient(#102d30d9, #102d30ed), url("assets/alpine-trail.webp") center / cover no-repeat; } }
 @media print { .hero { background: white; color: black; } .hero::before { display: none; } .hero-title, .hero-title em, .hero > .container > .hero-grid > div > .lede { color: black; } }
+
+/* States picker: hidden panels must stay hidden even with .stack/.card display rules */
+.state-panel[hidden], #state-picker[hidden], #state-empty[hidden] { display: none !important; }
+#state-picker { max-width: 34rem; }

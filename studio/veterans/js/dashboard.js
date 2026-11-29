@@ -6,7 +6,7 @@
   const STATUS_LABEL = Object.fromEntries($$("#f-status option").map(o => [o.value, o.textContent]));
   const EDU_LABEL = { degree: "Degree", vocational: "Vocational training", family: "Transfer GI Bill" };
   const GOAL_LABEL = { home: "Buy a home", jobs: "Job search", health: "Health care" };
-  const STATE_LABEL = { CA: "California", TX: "Texas", FL: "Florida", VA: "Virginia", other: "Other state" };
+  const STATE_LABEL = Object.assign(Object.fromEntries(Object.entries(STATE_INFO).map(([k, v]) => [k, v.name])), { other: "Other location" });
 
   function readForm() {
     const fd = new FormData(form);
@@ -84,7 +84,7 @@
     if (r === null && p.status && !["spouse", "survivor"].includes(p.status)) s.push(`<strong>Consider an intent to file</strong> to protect your effective date while you gather evidence.`);
     if (r !== null && r >= 30 && (p.hasSpouse || p.kidsUnder18 || p.kidsSchool || p.parents)) s.push(`<strong>Confirm VA has your dependents</strong> on file so you're paid the dependent rate.`);
     if (p.status === "active-retiring") s.push(`<strong>Decide on SBP</strong>${p.hasSpouse ? " with your spouse" : ""} before your retirement date.`);
-    if (p.state && STATE_BENEFITS[p.state]) STATE_BENEFITS[p.state].slice(0, 2).forEach(b => s.push(`<strong>${esc(STATE_LABEL[p.state])}:</strong> review ${extLink(b.source, esc(b.title))}.`));
+    if (p.state && STATE_INFO[p.state]) { const sb = STATE_BENEFITS[p.state] || []; if (sb.length) sb.slice(0, 2).forEach(b => s.push(`<strong>${esc(STATE_LABEL[p.state])}:</strong> review ${extLink(b.source, esc(b.title))}.`)); else s.push(`<strong>${esc(STATE_LABEL[p.state])}:</strong> check local programs with the ${extLink(STATE_INFO[p.state].url, esc(STATE_INFO[p.state].agency))}.`); }
     s.push(`<strong>Verify everything</strong> on VA.gov or with an ${extLink(SOURCES.vaFindRep.url, "accredited representative")}.`);
     return `<div class="card span-7 fade-in"><p class="kpi-label">${icon("flag", "i i-sm")} Recommended next steps</p><ol class="steps">${s.slice(0, 6).map(x => `<li>${x}</li>`).join("")}</ol></div>`;
   }

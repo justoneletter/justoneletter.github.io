@@ -365,24 +365,319 @@ const FEDERAL_BENEFITS = [
 {"id": "guide-legal-assistance", "category": "Records & assistance", "title": "Legal assistance", "summary": "Legal aid and veteran legal clinics may help with housing, debt, discharge and benefit matters; eligibility differs.", "eligibility": "Veteran with civil legal or benefits issue.", "how": "Locate VA legal services resources or local legal aid.", "source": "https://www.va.gov/ogc/legalservices.asp", "verified": "2026-11-29"}
 ];
 
+/* State & territorial programs: each state's official veterans agency plus headline programs,
+ * worded from the official page and verified on STATE_VERIFIED. No dollar figures. Territories with
+ * an empty list show the official office link only. */
+const STATE_VERIFIED = "2026-11-29";
+const STATE_INFO = {
+  AL: {name:"Alabama", agency:"Alabama Department of Veterans Affairs", url:"https://va.alabama.gov/"},
+  AK: {name:"Alaska", agency:"Alaska Office of Veterans Affairs", url:"https://veterans.alaska.gov/"},
+  AZ: {name:"Arizona", agency:"Arizona Department of Veterans' Services", url:"https://dvs.az.gov/"},
+  AR: {name:"Arkansas", agency:"Arkansas Department of Veterans Affairs", url:"https://www.veterans.arkansas.gov/"},
+  CA: {name:"California", agency:"California Department of Veterans Affairs (CalVet)", url:"https://www.calvet.ca.gov/"},
+  CO: {name:"Colorado", agency:"Colorado Division of Veterans Affairs", url:"https://vets.colorado.gov/"},
+  CT: {name:"Connecticut", agency:"Connecticut Department of Veterans Affairs", url:"https://portal.ct.gov/dva"},
+  DE: {name:"Delaware", agency:"Delaware Office of Veterans Services", url:"https://vets.delaware.gov/"},
+  DC: {name:"District of Columbia", agency:"DC Mayor's Office of Veterans Affairs", url:"https://communityaffairs.dc.gov/mova"},
+  FL: {name:"Florida", agency:"Florida Department of Veterans' Affairs", url:"https://www.floridavets.org/"},
+  GA: {name:"Georgia", agency:"Georgia Department of Veterans Service", url:"https://veterans.georgia.gov/"},
+  HI: {name:"Hawaii", agency:"Hawaii Office of Veterans' Services", url:"https://dod.hawaii.gov/ovs/"},
+  ID: {name:"Idaho", agency:"Idaho Division of Veterans Services", url:"https://veterans.idaho.gov/"},
+  IL: {name:"Illinois", agency:"Illinois Department of Veterans' Affairs", url:"https://veterans.illinois.gov/"},
+  IN: {name:"Indiana", agency:"Indiana Department of Veterans Affairs", url:"https://www.in.gov/dva/"},
+  IA: {name:"Iowa", agency:"Iowa Department of Veterans Affairs", url:"https://dva.iowa.gov/"},
+  KS: {name:"Kansas", agency:"Kansas Office of Veteran Services", url:"https://www.kovs.ks.gov/"},
+  KY: {name:"Kentucky", agency:"Kentucky Department of Veterans Affairs", url:"https://veterans.ky.gov/"},
+  LA: {name:"Louisiana", agency:"Louisiana Department of Veterans Affairs", url:"https://vetaffairs.la.gov/"},
+  ME: {name:"Maine", agency:"Maine Bureau of Veterans' Services", url:"https://www.maine.gov/veterans/"},
+  MD: {name:"Maryland", agency:"Maryland Department of Veterans and Military Families", url:"https://veterans.maryland.gov/"},
+  MA: {name:"Massachusetts", agency:"Massachusetts Executive Office of Veterans Services", url:"https://www.mass.gov/orgs/executive-office-of-veterans-services"},
+  MI: {name:"Michigan", agency:"Michigan Veterans Affairs Agency", url:"https://www.michigan.gov/mvaa"},
+  MN: {name:"Minnesota", agency:"Minnesota Department of Veterans Affairs", url:"https://mn.gov/mdva/"},
+  MS: {name:"Mississippi", agency:"Mississippi Veterans Affairs", url:"https://www.msva.ms.gov/"},
+  MO: {name:"Missouri", agency:"Missouri Veterans Commission", url:"https://mvc.dps.mo.gov/"},
+  MT: {name:"Montana", agency:"Montana Veterans Affairs Division", url:"https://montanadma.org/montana-veterans-affairs"},
+  NE: {name:"Nebraska", agency:"Nebraska Department of Veterans' Affairs", url:"https://veterans.nebraska.gov/"},
+  NV: {name:"Nevada", agency:"Nevada Department of Veterans Services", url:"https://veterans.nv.gov/"},
+  NH: {name:"New Hampshire", agency:"New Hampshire Department of Military Affairs and Veterans Services", url:"https://www.nhveterans.nh.gov/"},
+  NJ: {name:"New Jersey", agency:"New Jersey Department of Military and Veterans Affairs", url:"https://www.nj.gov/military/"},
+  NM: {name:"New Mexico", agency:"New Mexico Department of Veterans Services", url:"https://www.dvs.nm.gov/"},
+  NY: {name:"New York", agency:"New York State Department of Veterans' Services", url:"https://veterans.ny.gov/"},
+  NC: {name:"North Carolina", agency:"North Carolina Department of Military and Veterans Affairs", url:"https://www.milvets.nc.gov/"},
+  ND: {name:"North Dakota", agency:"North Dakota Department of Veterans Affairs", url:"https://www.veterans.nd.gov/"},
+  OH: {name:"Ohio", agency:"Ohio Department of Veterans Services", url:"https://dvs.ohio.gov/"},
+  OK: {name:"Oklahoma", agency:"Oklahoma Department of Veterans Affairs", url:"https://oklahoma.gov/veterans.html"},
+  OR: {name:"Oregon", agency:"Oregon Department of Veterans' Affairs", url:"https://www.oregon.gov/odva/"},
+  PA: {name:"Pennsylvania", agency:"Pennsylvania Department of Military and Veterans Affairs", url:"https://www.pa.gov/agencies/dmva"},
+  RI: {name:"Rhode Island", agency:"Rhode Island Office of Veterans Services", url:"https://vets.ri.gov/"},
+  SC: {name:"South Carolina", agency:"South Carolina Department of Veterans' Affairs", url:"https://scdva.sc.gov/"},
+  SD: {name:"South Dakota", agency:"South Dakota Department of Veterans Affairs", url:"https://vetaffairs.sd.gov/"},
+  TN: {name:"Tennessee", agency:"Tennessee Department of Veterans Services", url:"https://www.tn.gov/veteran.html"},
+  TX: {name:"Texas", agency:"Texas Veterans Commission", url:"https://www.tvc.texas.gov/"},
+  UT: {name:"Utah", agency:"Utah Department of Veterans and Military Affairs", url:"https://veterans.utah.gov/"},
+  VT: {name:"Vermont", agency:"Vermont Office of Veterans Affairs", url:"https://veterans.vermont.gov/"},
+  VA: {name:"Virginia", agency:"Virginia Department of Veterans Services", url:"https://www.dvs.virginia.gov/"},
+  WA: {name:"Washington", agency:"Washington State Department of Veterans Affairs", url:"https://dva.wa.gov/"},
+  WV: {name:"West Virginia", agency:"West Virginia Department of Veterans Assistance", url:"https://veterans.wv.gov/"},
+  WI: {name:"Wisconsin", agency:"Wisconsin Department of Veterans Affairs", url:"https://dva.wi.gov/"},
+  WY: {name:"Wyoming", agency:"Wyoming Veterans Commission", url:"https://www.wyomilitary.wyo.gov/resources/veteran/benefits-resources-military-records/"},
+  AS: {name:"American Samoa", agency:"VA directory of state and territorial veterans offices", url:"https://discover.va.gov/external-resources/"},
+  GU: {name:"Guam", agency:"Guam Office of Veterans Affairs", url:"https://gvao.guam.gov/"},
+  MP: {name:"Northern Mariana Islands", agency:"VA directory of state and territorial veterans offices", url:"https://discover.va.gov/external-resources/"},
+  PR: {name:"Puerto Rico", agency:"Oficina del Procurador del Veterano (Puerto Rico Veterans Advocate Office)", url:"https://www.opv.pr.gov/"},
+  VI: {name:"U.S. Virgin Islands", agency:"U.S. Virgin Islands Office of Veterans Affairs", url:"https://veterans.vi.gov/va-home/"}
+};
 const STATE_BENEFITS = {
-  CA: [
-    {title:"Disabled Veteran Property Tax Exemption", summary:"Basic and low-income / 100% exemptions. Primary residence required.", source:"https://www.boe.ca.gov/proptaxes/dv_exemption.htm"},
-    {title:"College Fee Waiver (CalVet)", summary:"Tuition/fee waivers at California public colleges for eligible veterans and dependents.", source:"https://www.calvet.ca.gov/VetServices/Pages/College-Fee-Waiver.aspx"},
-    {title:"Disabled Veteran License Plates", summary:"Special plates; certain fees waived.", source:"https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/disabled-veteran-dv-license-plates/"}
+  AL: [
+    {title:"Alabama G.I. & Dependents' Scholarship", summary:"State education benefit for eligible dependents of veterans; the veteran generally must be rated 40% or more service-connected, or meet POW, MIA or death criteria.", source:"https://va.alabama.gov/education-training/alabama-g-i-dependent-scholarship-program/"},
+    {title:"State Veterans Homes", summary:"Alabama operates five state veterans homes. Applications are available from your local veterans service office or the facility.", source:"https://va.alabama.gov/veterans-services/veterans-home-program/"}
   ],
-  TX: [
-    {title:"Hazlewood Act", summary:"Up to 150 hours tuition exemption at Texas public institutions for eligible veterans and dependents (Legacy program).", source:"https://www.tvc.texas.gov/education/hazlewood-act/"},
-    {title:"Property Tax Exemption", summary:"100% disabled veterans may receive full homestead exemption.", source:"https://comptroller.texas.gov/taxes/property-tax/exemptions/"}
+  AK: [
+    {title:"Property Tax Exemption", summary:"Exemption on part of the assessed value of a primary residence for veterans with a service-connected rating of 50% or more; it can transfer to a surviving spouse aged 60 or older. Apply with your local assessor.", source:"https://veterans.alaska.gov/media/cwoco4wn/veterans-benefits-2025-web.pdf"},
+    {title:"Alaska Veterans & Pioneers Home", summary:"Care at the Alaska Veterans & Pioneers Home is an earned benefit for honorably discharged veterans.", source:"https://veterans.alaska.gov/media/cwoco4wn/veterans-benefits-2025-web.pdf"},
+    {title:"Tuition Waiver for Families of the Fallen", summary:"Spouses and dependents of Alaska-resident service members who died in the line of duty, were POWs or were killed in action can have University of Alaska undergraduate tuition and fees waived.", source:"https://veterans.alaska.gov/media/cwoco4wn/veterans-benefits-2025-web.pdf"}
+  ],
+  AZ: [
+    {title:"In-State Tuition", summary:"Eligible veterans and their spouses or dependents using certain VA education benefits can be granted immediate residency for in-state tuition rates.", source:"https://dvs.az.gov/services/education/state-tuition"},
+    {title:"Veteran Driver License & Plates", summary:"Add a Veteran designation to your Arizona license or ID at MVD; military and veteran license plates are available for purchase.", source:"https://dvs.az.gov/resources/veteran-license-plates"},
+    {title:"Arizona State Veteran Homes", summary:"Medicare-certified skilled nursing homes for honorably separated veterans and their spouses who need skilled nursing care.", source:"https://dvs.az.gov/services/arizona-state-veteran-homes"}
+  ],
+  AR: [
+    {title:"State Tax Exemption on Homestead", summary:"Veterans with 100% total and permanent service-connected disability, or special monthly compensation for loss of limbs or blindness, may be exempt from state taxes on their homestead and personal property; it can extend to surviving spouses and minor children.", source:"https://www.veterans.arkansas.gov/s/2024VeteransGuide-Taxes.pdf"},
+    {title:"Arkansas State Veteran Homes", summary:"State veterans homes provide skilled long-term care for eligible veterans.", source:"https://www.veterans.arkansas.gov/veteran-homes-1"},
+    {title:"State Benefits Overview", summary:"State benefits include tax relief, education, recreation, driver and vehicle benefits, long-term care and burial honors; a county Veteran Service Officer can help you apply at no cost.", source:"https://www.veterans.arkansas.gov/state-benefits"}
+  ],
+  CA: [
+    {title:"Disabled Veterans' Property Tax Exemption", summary:"Reduces property tax on the principal residence of veterans rated 100% disabled or paid at the 100% rate for unemployability. Basic and low-income levels; an unmarried surviving spouse may qualify.", source:"https://www.boe.ca.gov/proptaxes/dv_exemption.htm"},
+    {title:"College Fee Waiver for Veteran Dependents", summary:"Waives mandatory system-wide tuition and fees at California Community Colleges, CSU and UC campuses for eligible dependents. Books, parking and room and board are not covered.", source:"https://www.calvet.ca.gov/VetServices/Pages/College-Fee-Waiver.aspx"},
+    {title:"Disabled Veteran License Plates", summary:"Qualifying disabled veterans can get DV plates, which exempt one vehicle from registration and license fees.", source:"https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/disabled-veteran-dv-license-plates/"},
+    {title:"Veterans Homes of California", summary:"Eight homes offering long-term care for aged and disabled veterans and eligible spouses, from independent living to 24/7 skilled nursing.", source:"https://www.calvet.ca.gov/calvet-programs/veteran-homes"}
+  ],
+  CO: [
+    {title:"Disabled Veteran Property Tax Exemption", summary:"Partial property tax exemption on the primary residence for honorably discharged veterans rated 100% permanent and total, and for qualifying Gold Star spouses. Apply with your county assessor.", source:"https://vets.colorado.gov/property-tax-exemption"},
+    {title:"Disabled Veteran License Plate", summary:"Veterans who meet the requirements can apply through the DMV for one free Disabled Veteran plate.", source:"https://vets.colorado.gov/disabled-veteran-license-services"},
+    {title:"Military Retirement & State Income Tax", summary:"Special Colorado income tax rules apply to active-duty and retired servicemembers; how income is taxed depends on your situation.", source:"https://tax.colorado.gov/military-servicemembers"}
+  ],
+  CT: [
+    {title:"Property Tax Exemption for 100% P&T Veterans", summary:"A property tax exemption for Connecticut residents who served and have a 100% permanent and total service-connected rating from VA. Apply annually, by January 1, with your town assessor.", source:"https://portal.ct.gov/-/media/opm/igpp-data-grants-mgmt/igpp-forms/d2-100-permanently-and-totally-disabled--fillable.pdf"},
+    {title:"Sgt. John L. Levitow Healthcare Center", summary:"Long-term skilled nursing care for Connecticut veterans with medical conditions requiring 24-hour clinical care.", source:"https://portal.ct.gov/dva"},
+    {title:"Free Bus Pass for Veterans", summary:"Connecticut Veterans Affairs provides bus passes to veterans at no cost.", source:"https://portal.ct.gov/dva"}
+  ],
+  DE: [
+    {title:"Delaware Veterans Home", summary:"A 150-bed long-term care facility in Milford providing skilled nursing and a special needs unit for dementia care.", source:"https://vets.delaware.gov/veterans-benefits/"},
+    {title:"Education Benefits for Children of the Fallen", summary:"Educational benefits for Delaware children of deceased service members, POWs and those missing in action; age and residency rules apply.", source:"https://vets.delaware.gov/veterans-benefits/"},
+    {title:"Hunting, Fishing & Special Plates", summary:"Veterans with a disability rating of 60% or more can get a no-fee hunting, trapping and fishing license; special plates, including a Disabled Veteran plate, are available through the DMV.", source:"https://vets.delaware.gov/veterans-benefits/"}
+  ],
+  DC: [
+    {title:"Disabled Veterans' Homestead Deduction", summary:"Property tax deduction on the principal residence of a DC-domiciled veteran rated total and permanent, or paid at 100% for unemployability. Ownership, unit and household-income limits apply.", source:"https://communityaffairs.dc.gov/page/disabled-veterans-homestead-deduction"},
+    {title:"District Veteran Service Officers", summary:"MOVA's District Veteran Service Officers help DC veterans and families with federal VA claims and benefits.", source:"https://communityaffairs.dc.gov/mova"}
   ],
   FL: [
-    {title:"Homestead Property Tax Exemption", summary:"Additional exemptions for disabled veterans; full for 100% permanent.", source:"https://floridarevenue.com/property/Pages/Taxpayers_Exemptions.aspx"},
-    {title:"Tuition Waiver", summary:"State tuition waiver options for certain veterans and dependents.", source:"https://www.floridastudentfinancialaidsg.org/"}
+    {title:"Homestead Property Tax Exemptions", summary:"Florida-resident veterans with a service-related total and permanent disability may be eligible for a total exemption on their homestead; other exemptions and discounts exist for disabled veterans and surviving spouses. Apply with your county property appraiser.", source:"https://floridarevenue.com/property/Documents/pt109.pdf"},
+    {title:"Scholarships for Children & Spouses (CSDDV)", summary:"Scholarships at eligible Florida schools for dependent children and spouses of veterans who died from a service-connected disability or are 100% permanent and total disabled.", source:"https://www.floridavets.org/benefits-services/scholarships-for-children-and-spouses-of-deceased-or-disabled-veterans-csddv/"},
+    {title:"State Veterans' Homes", summary:"Eight skilled nursing facilities and one assisted living facility. Admission requires an honorable discharge, Florida residency and a documented need for care.", source:"https://floridavets.org/locations/state-veterans-nursing-homes/"}
+  ],
+  GA: [
+    {title:"Disabled Veteran Homestead Tax Exemption", summary:"Homestead exemption for honorably discharged Georgia veterans who meet one of several disability criteria; it extends to un-remarried surviving spouses and minor children. Apply with your county tax officials.", source:"https://veterans.georgia.gov/disabled-veteran-homestead-tax-exemption"},
+    {title:"Military Retirement Income Tax Exemption", summary:"Georgia exempts part of military retirement income from state income tax, with amounts that depend on age and earned income.", source:"https://veterans.georgia.gov/military-retirement-income-tax-exemption"},
+    {title:"Veteran License Plates", summary:"Specialty plates for veterans, women veterans and retirees; one of these plates carries no registration, manufacturing or annual fee.", source:"https://veterans.georgia.gov/license-plates"},
+    {title:"State War Veterans Homes", summary:"Two skilled nursing homes, in Augusta and Milledgeville, for eligible war veterans approved by VA for skilled nursing care.", source:"https://veterans.georgia.gov/state-war-veterans-homes"}
+  ],
+  HI: [
+    {title:"Home Tax Exemptions for Totally Disabled Veterans", summary:"Home tax exemptions for totally disabled veterans; OVS also provides information on motor vehicle exemptions and veteran license plates.", source:"https://dod.hawaii.gov/ovs/benefits-and-services/"},
+    {title:"State Veterans Homes", summary:"The Yukio Okutsu State Veterans Home in Hilo provides 24-hour skilled nursing and rehabilitation; the Daniel K. Akaka Veterans Home on Oahu is overseen by OVS.", source:"https://dod.hawaii.gov/ovs/state-veteran-homes/"},
+    {title:"Claims Help & Advocacy", summary:"OVS helps prepare VA claims and appeals, represents veterans at VA hearings and maintains discharge documents.", source:"https://dod.hawaii.gov/ovs/benefits-and-services/"}
+  ],
+  ID: [
+    {title:"Property Tax Benefit for 100% Disabled Veterans", summary:"Reduces property taxes on the home and up to one acre for Idaho homeowners rated 100% service-connected or paid at 100% for unemployability; no income limit. Apply with your county assessor.", source:"https://tax.idaho.gov/taxes/property/homeowners/veteran-benefit/"},
+    {title:"State Benefits Overview", summary:"State benefits include Idaho State Veterans Homes, veteran specialty plates, a driver's license veteran designation, reduced hunting and fishing license fees and state hiring preference.", source:"https://veterans.idaho.gov/benefits-services/state/"}
+  ],
+  IL: [
+    {title:"Illinois Veterans' Grant (IVG)", summary:"Pays tuition and mandatory fees at Illinois state-supported colleges, universities and community colleges for eligible Illinois veterans. Apply through ISAC.", source:"https://veterans.illinois.gov/services-benefits/education.html"},
+    {title:"Standard Homestead Exemption for Veterans with Disabilities", summary:"An annual reduction in equalized assessed value on the primary residence of a qualified veteran with a disability. Apply with your county assessment office.", source:"https://tax.illinois.gov/localgovernments/property/taxrelief.html"},
+    {title:"Illinois Veterans' Homes", summary:"Five homes, in Anna, Chicago, LaSalle, Manteno and Quincy, offer skilled and domiciliary care for veterans and eligible spouses.", source:"https://veterans.illinois.gov/services-benefits/homes/homes.html"}
+  ],
+  IN: [
+    {title:"Disabled Veteran Property Tax Deductions", summary:"Deductions from the assessed value of your principal residence for veterans with a service-connected disability rating of 10% or more who meet residency rules; some surviving spouses also qualify.", source:"https://www.in.gov/dva/divisions/training-and-services/disabled-veteran-property-tax-deduction"},
+    {title:"Tuition & Fee Exemption for Children of Veterans", summary:"Tuition and fee exemption at state schools for eligible children of Indiana veterans with a service-connected disability rating; a FAFSA is required each year.", source:"https://www.in.gov/dva/divisions/training-and-services/tuition-and-fee-exemption/"},
+    {title:"Indiana Veterans' Home", summary:"Long-term skilled nursing, short-term rehabilitation and memory care in West Lafayette for honorably discharged Indiana veterans and their spouses.", source:"https://www.in.gov/ivh/"}
+  ],
+  IA: [
+    {title:"Disabled Veteran Homestead Tax Credit", summary:"A property tax credit equal to the entire tax levied on a homestead for qualifying disabled veterans, surviving spouses or children.", source:"https://revenue.iowa.gov/taxes/tax-guidance/tax-credits-deductions-exemption/disabled-veteran-homestead-property-tax-credit"},
+    {title:"Military Retirement Exclusion", summary:"Military retirement benefits are excluded from Iowa individual income tax regardless of age, to the extent included in federal income.", source:"https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/military-tax-information"},
+    {title:"Iowa Veterans Home", summary:"Long-term nursing and residential care for Iowa veterans and their spouses.", source:"https://dva.iowa.gov/veterans-home"}
+  ],
+  KS: [
+    {title:"Military Retirement Not Taxed", summary:"U.S. military retirement, VA disability payments and TSP dividends are not taxed by Kansas.", source:"https://www.kovs.ks.gov/veteran-services/state-veterans-benefits-guide"},
+    {title:"Homestead Property Tax Refund", summary:"The Kansas Homestead Refund Program refunds part of property tax for disabled veterans and eligible surviving spouses; value and other limits apply.", source:"https://www.kovs.ks.gov/veteran-services/state-veterans-benefits-guide"},
+    {title:"Kansas Military Service Scholarship", summary:"Pays tuition and fees at public Kansas institutions for Kansas residents with qualifying post-9/11 hostile-fire service; a FAFSA is required.", source:"https://www.kovs.ks.gov/veteran-services/state-veterans-benefits-guide"},
+    {title:"Kansas Veterans Homes", summary:"Veterans needing 24-hour skilled nursing care may be admitted; spouses, surviving spouses and Gold Star parents may qualify as space allows.", source:"https://www.kovs.ks.gov/veteran-homes/eligibility-admissions"}
+  ],
+  KY: [
+    {title:"Dependent Tuition Waiver", summary:"Waives tuition (not fees, books or housing) at Kentucky state-funded schools for eligible children, spouses and surviving spouses of qualifying veterans, including veterans rated 100% service-connected.", source:"https://veterans.ky.gov/Benefits/Pages/Education-for-Veterans-in-Kentucky.aspx"},
+    {title:"Kentucky Veterans Centers", summary:"Skilled long-term care communities for Kentucky veterans; veterans rated 70% or higher have no out-of-pocket cost.", source:"https://veterans.ky.gov/Veterans-Centers/Pages/default.aspx"},
+    {title:"Free Claims Help", summary:"KDVA provides free professional help to veterans and dependents in obtaining federal and state benefits.", source:"https://veterans.ky.gov/Benefits/Pages/default.aspx"}
+  ],
+  LA: [
+    {title:"Disabled Veteran Property Tax Exemption", summary:"Veterans rated 50% or higher receive an exemption in addition to the homestead exemption on their primary residence; veterans rated 100% are exempt from nearly all ad valorem taxes.", source:"https://vetaffairs.la.gov/benefits/state"},
+    {title:"Military Retirement Pay Exemption", summary:"Military retirement benefits are exempt from Louisiana state taxation.", source:"https://vetaffairs.la.gov/benefits/state"},
+    {title:"Title 29 Tuition Exemption", summary:"In-state tuition exemption for eligible children, spouses and surviving spouses of veterans who meet residency and other requirements.", source:"https://vetaffairs.la.gov/benefits/state"},
+    {title:"Louisiana Veterans Homes", summary:"Five state veterans homes; no monthly fee for veterans rated 70–100% service-connected.", source:"https://vetaffairs.la.gov/benefits/state"}
+  ],
+  ME: [
+    {title:"Tuition Waiver for Spouses & Dependents", summary:"A 100% waiver of tuition and mandatory fees for spouses and dependents of veterans who are 100% permanently disabled or died from service-connected causes; a Pell Grant application is required.", source:"https://www.maine.gov/veterans/benefits/education/veterans-dependents-educational-benefits"},
+    {title:"Recreation Passes & Licenses", summary:"Free lifetime state park pass for eligible Maine veterans, and complimentary hunting, fishing and trapping licenses for veterans rated 50% or more.", source:"https://www.maine.gov/veterans/benefits/recreational-licenses"}
+  ],
+  MD: [
+    {title:"100% Disabled Veteran Property Tax Exemption", summary:"Veterans rated 100% service-connected, permanent and total may be exempt from real property taxes on their home; certain surviving spouses also qualify.", source:"https://veterans.maryland.gov/benefits-services/tax-exemptions/state-property-tax-exemptions"},
+    {title:"Military Retirement Income Subtraction", summary:"Military retirees can subtract part of their military retirement income before Maryland tax, with limits by age.", source:"https://veterans.maryland.gov/benefits-services/tax-exemptions/retirement-pay-and-pension-tax-deductions-and-exclusion"},
+    {title:"State Scholarships", summary:"Scholarships such as the Edward T. Conroy and Douglas J.J. Peters programs help eligible veterans and family members at Maryland schools.", source:"https://veterans.maryland.gov/benefits-services/education"}
+  ],
+  MA: [
+    {title:"Annuity for 100% Disabled Veterans", summary:"Massachusetts provides a financial annuity to 100% disabled veterans, Gold Star parents and unmarried surviving spouses of deceased veterans.", source:"https://www.mass.gov/massvets-veteran-state-financial-benefits"},
+    {title:"Veterans' Bonus", summary:"Bonus payments for veterans and service members with Massachusetts as home of record who served during a wartime period or combat operation.", source:"https://www.mass.gov/massvets-veteran-state-financial-benefits"},
+    {title:"Property Tax & RMV Benefits", summary:"Eligible veterans may receive a property tax exemption if their municipality has opted in, and the RMV waives certain fees for service members, veterans and their families.", source:"https://www.mass.gov/massvets-veteran-state-financial-benefits"}
+  ],
+  MI: [
+    {title:"Disabled Veterans Exemption", summary:"Exempts from property taxes a principal residence owned and occupied by a qualifying disabled veteran or an unremarried surviving spouse. File Form 5107 with your local assessor.", source:"https://www.michigan.gov/taxes/property/exemptions/homeowner/disabled-veteran-exemption"},
+    {title:"MVAA Resources & MiVeteran App", summary:"MVAA connects Michigan veterans and families with benefits, health care, education and employment resources, including the free MiVeteran app.", source:"https://www.michigan.gov/mvaa"}
+  ],
+  MN: [
+    {title:"Market Value Exclusion for Veterans with a Disability", summary:"Reduces the taxable market value of the homestead of honorably discharged veterans rated 70% or higher; some surviving spouses and primary family caregivers also qualify. Apply with your county assessor by December 31.", source:"https://www.revenue.state.mn.us/market-value-exclusion-veterans-disability"},
+    {title:"Minnesota Veterans Homes", summary:"Eight Minnesota Veterans Homes provide skilled nursing and other 24/7 care for eligible Minnesota veterans and spouses with a clinical need.", source:"https://mn.gov/mdva/assets/2026-02-13-all-homes-brochure_tcm1066-725001.pdf"}
+  ],
+  MS: [
+    {title:"Mississippi State Veterans Homes", summary:"State veterans homes for eligible veterans discharged under other than dishonorable conditions; some spouses of residents also qualify.", source:"https://www.msva.ms.gov/homes"},
+    {title:"Veteran License Plates", summary:"More than 30 military and veteran plates, now marked VETERAN or COMBAT VETERAN with your branch seal.", source:"https://www.msva.ms.gov/veterans-license-plates"}
+  ],
+  MO: [
+    {title:"Missouri Veterans Homes", summary:"Skilled nursing care for veterans who have lived in Missouri for 180 consecutive days before applying and have a physician's documentation of need for 24-hour skilled care.", source:"https://mvc.dps.mo.gov/homes/"},
+    {title:"Free Benefits Help", summary:"Missouri Veterans Commission service officers help veterans and dependents file for benefits; the state portal lists free resources and a service officer locator.", source:"https://veteranbenefits.mo.gov/"}
+  ],
+  MT: [
+    {title:"Montana Disabled Veterans Assistance", summary:"Reduces the property tax rate on the home of a veteran rated 100% service-connected, or an unmarried surviving spouse; the reduction depends on income and marital status.", source:"https://revenue.mt.gov/property/property-tax-help/mdv"},
+    {title:"Driver License Designation & Plates", summary:"The Motor Vehicle Division handles veteran designations on driver licenses, military plates and registration fee exemptions, each with its own requirements.", source:"https://montanadma.org/state-montana-veterans-benefits"}
+  ],
+  NE: [
+    {title:"Military Retirement Exclusion", summary:"All military retirees may exclude 100% of military retirement benefits from Nebraska taxable income, to the extent included in federal AGI.", source:"https://revenue.nebraska.gov/about/frequently-asked-questions/military-retirement-benefits-exclusion"},
+    {title:"Homestead Exemption", summary:"Property tax relief for qualifying homeowners, including veterans totally disabled by service-connected causes and their surviving spouses.", source:"https://veterans.nebraska.gov/taxes"},
+    {title:"Tuition Waiver for Dependents", summary:"Dependents of eligible veterans can apply to waive up to 100% of tuition at University of Nebraska campuses, state colleges and community colleges.", source:"https://veterans.nebraska.gov/education"}
+  ],
+  NV: [
+    {title:"Veterans' & Disabled Veterans' Exemptions", summary:"Nevada offers a veterans' exemption and a disabled veterans' exemption, based on the percentage of permanent service-connected disability; usable in one county at a time.", source:"https://tax.nv.gov/faqs/veterans-tax-exemptions-faqs/"},
+    {title:"Veteran License Plates", summary:"Special plates for veterans, their families and active-duty members of the Nevada National Guard.", source:"https://dmv.nv.gov/platesveterans.htm"}
+  ],
+  NH: [
+    {title:"Tax Credit for Service-Connected Total Disability", summary:"A property tax credit on the principal residence of a permanently and totally disabled service-connected veteran, double amputee or paraplegic, or un-remarried surviving spouse; towns may adopt a larger optional credit.", source:"https://www.nhveterans.nh.gov/veterans-services/nh-state-benefits-veterans"},
+    {title:"Free Tuition for Children of Fallen or Disabled Members", summary:"Free tuition for children of New Hampshire service members killed in action, missing, POW, or totally disabled from service-connected causes.", source:"https://www.nhveterans.nh.gov/veterans-services/nh-state-benefits-veterans"},
+    {title:"Veteran & Disabled Veteran Plates", summary:"Seventeen military and veteran plates, including a Disabled Veteran plate for totally and permanently disabled veterans.", source:"https://www.nhveterans.nh.gov/veterans-services/nh-state-benefits-veterans"}
+  ],
+  NJ: [
+    {title:"100% Disabled Veteran Property Tax Exemption", summary:"Annual property tax exemption on the principal residence of honorably discharged veterans who were 100% permanently and totally disabled during active duty; surviving spouses and partners may also qualify.", source:"https://www.nj.gov/treasury/taxation/lpt/lpt-disabledvet.shtml"},
+    {title:"Veterans Property Tax Deduction", summary:"An annual property tax deduction for eligible honorably discharged veterans and surviving spouses. Apply with your municipal tax assessor.", source:"https://www.nj.gov/treasury/taxation/lpt/lpt-veterans.shtml"}
+  ],
+  NM: [
+    {title:"Disabled Veteran Property Tax Exemption", summary:"The principal residence of a disabled veteran, including joint property with a spouse, may be exempt from property taxation.", source:"https://www.dvs.nm.gov/benefits/"},
+    {title:"Standard Veteran Property Tax Exemption", summary:"Exempts part of the taxable value of property owned by a veteran or the veteran's unmarried surviving spouse.", source:"https://www.dvs.nm.gov/benefits/"},
+    {title:"Vietnam Veteran Scholarship", summary:"Pays tuition at state-funded post-secondary schools for eligible Vietnam veterans, with reimbursement for books and fees.", source:"https://www.dvs.nm.gov/benefits/"}
+  ],
+  NY: [
+    {title:"Veterans Property Tax Exemptions", summary:"Four property tax exemptions are available to veterans, plus an optional exemption for veterans rated permanent and total. Municipalities choose which to offer; apply with your assessor.", source:"https://www.tax.ny.gov/pit/property/exemption/vetexempt.htm"},
+    {title:"Veterans Tuition Award", summary:"Tuition awards at SUNY, CUNY, private colleges and approved vocational schools for New York veterans with four years of active duty or qualifying combat service.", source:"https://hesc.ny.gov/vta"}
+  ],
+  NC: [
+    {title:"Disabled Veteran Homestead Exclusion", summary:"Excludes part of the assessed value of the home of a veteran with a 100% permanent and total service-connected disability or specially adapted housing benefits; certain never-remarried surviving spouses qualify.", source:"https://www.milvets.nc.gov/benefits-services/veterans-property-tax-relief"},
+    {title:"Scholarship for Children of Wartime Veterans", summary:"A state scholarship program for eligible children of North Carolina wartime veterans.", source:"https://www.milvets.nc.gov/scholarships"},
+    {title:"State Veterans Homes", summary:"Four full-service State Veterans Homes providing skilled nursing care.", source:"https://www.milvets.nc.gov/divisions/north-carolina-state-veterans-homes"}
+  ],
+  ND: [
+    {title:"Disabled Veteran's Property Tax Credit", summary:"A property tax credit available to qualifying veterans of the U.S. Armed Forces.", source:"https://www.tax.nd.gov/disabled-veterans-property-tax-credit"},
+    {title:"North Dakota Veterans Home", summary:"Skilled nursing and residential care at the North Dakota Veterans Home.", source:"https://www.ndvh.nd.gov/"}
+  ],
+  OH: [
+    {title:"Homestead Exemption for Disabled Veterans", summary:"An enhanced homestead exemption for veterans rated 100% service-connected or paid at 100% for unemployability, and eligible surviving spouses. File with your county auditor.", source:"https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/real_property/DTE_105I.pdf"},
+    {title:"Ohio Veterans Homes", summary:"Two state-run homes, in Sandusky and Georgetown, care for Ohio veterans.", source:"https://dvs.ohio.gov/veterans-homes"}
+  ],
+  OK: [
+    {title:"100% Disabled Veterans Property Tax Exemption", summary:"A real property tax exemption on the homestead of Oklahoma residents rated 100% permanently disabled from service-connected causes; file Form 998 with your county assessor.", source:"https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/ad-valorem/current/998.pdf"},
+    {title:"Oklahoma Veterans Homes", summary:"State-operated long-term care homes approved by VA and licensed by the state.", source:"https://oklahoma.gov/veterans/veterans-homes.html"},
+    {title:"Free or Discounted Hunting & Fishing Licenses", summary:"Oklahoma-resident veterans and surviving spouses can request free or discounted hunting and fishing licenses.", source:"https://oklahoma.gov/veterans/benefits/state-benefit-request.html"}
+  ],
+  OR: [
+    {title:"Property Tax Exemption", summary:"Oregon offers a property tax exemption for qualifying veterans, which also applies to qualifying surviving spouses.", source:"https://www.oregon.gov/odva/benefits/pages/taxes.aspx"},
+    {title:"Veteran License Plates", summary:"Oregon DMV offers specialty plates for veterans, disabled veterans and qualifying family members.", source:"https://www.oregon.gov/odva/Benefits/Pages/Licenses.aspx"},
+    {title:"Long-Term Care", summary:"Skilled nursing, home care, respite care and other programs for aging or seriously disabled veterans.", source:"https://www.oregon.gov/odva/Benefits/Pages/Long-Term-Care.aspx"}
+  ],
+  PA: [
+    {title:"Disabled Veterans' Real Estate Tax Exemption", summary:"Real estate tax exemption for veterans rated 100% permanent, TDIU, or with certain severe disabilities, and their surviving spouses; financial need is required. Apply through your county veterans affairs director.", source:"https://www.pa.gov/agencies/dmva/pennsylvania-veterans/pa-vetconnect/state-veterans-programs/financial-assistance/retx"},
+    {title:"Pennsylvania Veterans Homes", summary:"Six state veterans homes offering long-term care for veterans and their spouses.", source:"https://www.pa.gov/agencies/dmva/pa-veterans-homes"}
+  ],
+  RI: [
+    {title:"Property Tax Exemptions", summary:"State law provides local property tax exemptions for veterans and widow(er)s of veterans; amounts vary by city and town.", source:"https://vets.ri.gov/i-am-find-your-benefits/world-war-ii-korean-war-veteran/property-tax-exemptions"},
+    {title:"In-State Tuition", summary:"Eligible veterans receive in-state tuition rates at URI, CCRI and RIC immediately upon establishing residence in Rhode Island.", source:"https://vets.ri.gov/i-am-find-your-benefits/world-war-ii-korean-war-veteran/state-tuition"},
+    {title:"Rhode Island Veterans Home", summary:"Comprehensive 24-hour nursing care for wartime veterans who were honorably discharged and enlisted from or have lived in Rhode Island at least two years; cost is based on income.", source:"https://vets.ri.gov/find-your-benefits/ri-veterans-home"},
+    {title:"Veteran Designation on License", summary:"Rhode Island licenses and IDs are available with a veteran designation.", source:"https://vets.ri.gov/i-am-find-your-benefits/world-war-ii-korean-war-veteran/ri-veteran-designation-drivers-license"}
+  ],
+  SC: [
+    {title:"Property Tax Exemption", summary:"Disabled veterans may qualify for a property tax exemption determined by the SC Department of Revenue; apply through MyDORWAY.", source:"https://www.dor.sc.gov/property/property-tax-exemptions"},
+    {title:"Tuition Assistance for Certain War Veterans' Children", summary:"A tuition waiver at South Carolina state-supported colleges and technical schools for qualified children of certain veterans.", source:"https://scdva.sc.gov/education"},
+    {title:"State Veterans Homes", summary:"Six State Veteran Home facilities for South Carolina veterans separated under general or honorable conditions who need care.", source:"https://scdva.sc.gov/state-veterans-homes"}
+  ],
+  SD: [
+    {title:"Veterans Bonus", summary:"A state bonus for veterans who were South Dakota residents at least six months before qualifying active-duty periods.", source:"https://vetaffairs.sd.gov/benefits/State/Veterans%20Bonus.aspx"},
+    {title:"Michael J. Fitzmaurice State Veterans Home", summary:"Health care and residential living for South Dakota veterans and their families.", source:"https://vetaffairs.sd.gov/veteranshome/default.aspx"},
+    {title:"Reduced-Fee Hunting & Fishing License", summary:"A reduced-fee small game and fishing license for South Dakota residents who meet disability or former-POW conditions.", source:"https://vetaffairs.sd.gov/benefits/State/Hunting%20and%20Fishing%20Licenses.aspx"},
+    {title:"Veteran License Plates", summary:"Special distinctive plates for South Dakota-resident veterans.", source:"https://vetaffairs.sd.gov/benefits/State/special%20License%20plates.aspx"}
+  ],
+  TN: [
+    {title:"Property Tax Relief for Disabled Veterans", summary:"State-funded property tax relief on the home of veterans with qualifying service-connected disabilities, including permanent and total ratings. Apply through your county trustee.", source:"https://www.tn.gov/veteran/veteran-benefits/tn-state-benefits/homeowners/property-tax-relief-for-disabled-veterans.html"},
+    {title:"In-State Tuition", summary:"Veterans and others using VA education benefits at a Tennessee public college are not charged out-of-state tuition or fees when they meet the conditions in state law.", source:"https://www.tn.gov/veteran/veteran-education/scholarships/veterans/instate-tuition.html"},
+    {title:"Tennessee State Veterans Homes", summary:"State veterans homes operated by the Tennessee State Veterans Home Board.", source:"https://www.tn.gov/veteran/veteran-benefits/tn-state-benefits/state-veterans-homes.html"}
+  ],
+  TX: [
+    {title:"Hazlewood Act", summary:"Up to 150 hours of tuition exemption, including most fees, at Texas public institutions for qualified veterans, spouses and dependent children.", source:"https://tvc.texas.gov/education/hazlewood/"},
+    {title:"Property Tax Exemptions", summary:"Local taxing units offer partial and total exemptions, including for disabled veterans. Apply with your county appraisal district.", source:"https://comptroller.texas.gov/taxes/property-tax/exemptions/"},
+    {title:"Veterans Land Board", summary:"Home and land loans, long-term nursing care in Texas State Veterans Homes, and state veterans cemeteries.", source:"https://www.glo.texas.gov/veterans"}
+  ],
+  UT: [
+    {title:"Veterans with a Disability Exemption", summary:"Property tax exemption for veterans with a service-connected disability of at least 10%, their unmarried surviving spouses or minor orphans.", source:"https://tax.utah.gov/forms-pubs/pub-36/"},
+    {title:"Utah State Veterans Homes", summary:"Four veteran nursing homes for long-term care; no cost for veterans rated 70% or higher service-connected.", source:"https://veterans.utah.gov/veterans-homes/"}
+  ],
+  VT: [
+    {title:"Property Tax Exemption for Disabled Veterans", summary:"Exemption on the home of veterans rated 50% or higher, permanent medical military retirees and eligible surviving spouses; towns may raise it above the state minimum.", source:"https://veterans.vermont.gov/office-veterans-affairs/programs-administered-office-veterans-affairs/property-tax-exemption"},
+    {title:"Education Benefits", summary:"State and federal education benefits for Vermont veterans and families.", source:"https://veterans.vermont.gov/benefits-and-services/transition-assistance/education-benefits"},
+    {title:"Vermont Veterans Home & Long-Term Care", summary:"Long-term care options for Vermont veterans.", source:"https://veterans.vermont.gov/benefits-and-services/healthcare-options/long-term-care"}
   ],
   VA: [
-    {title:"Real Property Tax Relief", summary:"Exemptions or reductions for disabled veterans meeting rating and residency rules.", source:"https://www.dvs.virginia.gov/"},
-    {title:"Tuition Assistance", summary:"Virginia Military Survivors and Dependents Education Program and other state aid.", source:"https://www.dvs.virginia.gov/education-employment"}
-  ]
+    {title:"Real Property Tax Exemption", summary:"Virginia's constitution provides a property tax exemption for certain disabled veterans and their surviving spouses, and for surviving spouses of members who died in the line of duty.", source:"https://www.dvs.virginia.gov/benefits-services/tax-exemptions"},
+    {title:"Military Benefits Subtraction", summary:"Subtract eligible military retirement income and certain survivor benefits from Virginia taxable income, up to an annual limit.", source:"https://www.dvs.virginia.gov/benefits-services/tax-exemptions"},
+    {title:"Virginia Military Survivors & Dependents Education Program", summary:"Education benefits for spouses and children of qualifying veterans with VA disability ratings or who died from service.", source:"https://www.dvs.virginia.gov/benefits-services/education"},
+    {title:"Veterans Care Centers", summary:"Affordable long-term skilled nursing, memory care and short-term rehab for Virginia veterans.", source:"https://www.dvs.virginia.gov/healthcare/veteran-skilled-nursing-facilities-state-veterans-homes"}
+  ],
+  WA: [
+    {title:"Property Tax Exemptions & Deferrals", summary:"Income-based property tax exemptions and deferrals may be available to veterans compensated at the 80% service-connected rate. Contact your county assessor.", source:"https://dva.wa.gov/veterans-service-members-and-their-families/veterans-benefits/housing-resources/property-tax-relief"},
+    {title:"Tuition Waivers", summary:"State colleges may waive tuition for eligible veterans and must waive undergraduate tuition and fees for eligible dependents of 100% disabled or deceased veterans.", source:"https://dva.wa.gov/veterans-service-members-and-their-families/veterans-benefits/education-and-training"},
+    {title:"Free Disabled Veteran Plate", summary:"A free Disabled Veteran license plate and parking permit for qualifying veterans.", source:"https://dva.wa.gov/license-plates"},
+    {title:"Washington State Veterans Homes", summary:"Medicare- and Medicaid-certified homes; VA may pay nursing care for veterans rated 70–100%.", source:"https://dva.wa.gov/veterans-service-members-and-their-families/veterans-homes/washington-veterans-home-port-orchard"}
+  ],
+  WV: [
+    {title:"Disabled Veteran Real Property Tax Credit", summary:"A property tax credit for honorably discharged disabled veteran homeowners with a 90–100% combined rating. Contact your county assessor.", source:"https://veterans.wv.gov/benefits-assistance/benefits/state-benefits"},
+    {title:"Disabled Veteran & Veteran Plates", summary:"Plates without fee for veterans with a 100% permanent and total rating or VA auto grant; veteran plates for other honorably discharged veterans.", source:"https://veterans.wv.gov/benefits-assistance/benefits/state-benefits"}
+  ],
+  WI: [
+    {title:"Veterans & Surviving Spouses Property Tax Credit", summary:"A refundable credit for property taxes on a primary Wisconsin residence for veterans rated 100% or IU, and eligible unremarried surviving spouses.", source:"https://dva.wi.gov/services/housing-and-financial-services/property-tax-credit/"},
+    {title:"Wisconsin GI Bill", summary:"Full tuition and fee remission at UW System and Wisconsin Technical College System schools for eligible veterans and their dependents.", source:"https://dva.wi.gov/benefits/education/wi-gi-bill/"},
+    {title:"Wisconsin Veterans Homes", summary:"Three homes, in Chippewa Falls, King and Union Grove, providing 24-hour skilled nursing care to veterans, spouses and Gold Star parents.", source:"https://dva.wi.gov/services/wisconsin-veterans-homes/"}
+  ],
+  WY: [
+    {title:"Veterans Property Tax Exemption", summary:"Lowers the assessed value of a primary residence for qualifying veterans who have lived in Wyoming three or more years, including disabled veterans and certain wartime or expeditionary-medal veterans; may apply to vehicle fees instead.", source:"https://www.wyomilitary.wyo.gov/resources/veteran/benefits-resources-military-records/"},
+    {title:"Driver License Veteran Designation", summary:"Add a veteran designation to your Wyoming license after submitting separation papers and a verification form to the Veterans Commission.", source:"https://www.wyomilitary.wyo.gov/resources/veteran/benefits-resources-military-records/"}
+  ],
+  AS: [],
+  GU: [],
+  MP: [],
+  PR: [],
+  VI: []
 };
 
 /* ---------- On-device profile (localStorage only) ---------- */
@@ -391,4 +686,4 @@ function loadProfile(){ try { return JSON.parse(localStorage.getItem(PROFILE_KEY
 function saveProfile(p){ try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); return true; } catch { return false; } }
 function clearProfile(){ try { localStorage.removeItem(PROFILE_KEY); return true; } catch { return false; } }
 
-if (typeof module !== "undefined") module.exports = { SOURCES, VA_RATES_2026, vaComp, combineValues, roundVA, combinedRating, shiftDate, daysBetween, bddWindow, GI_2026, rateOfPursuit, giMHA, rankBenefits, FEDERAL_BENEFITS, STATE_BENEFITS };
+if (typeof module !== "undefined") module.exports = { SOURCES, VA_RATES_2026, vaComp, combineValues, roundVA, combinedRating, shiftDate, daysBetween, bddWindow, GI_2026, rateOfPursuit, giMHA, rankBenefits, FEDERAL_BENEFITS, STATE_BENEFITS, STATE_INFO, STATE_VERIFIED };
