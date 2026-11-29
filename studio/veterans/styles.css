@@ -505,3 +505,31 @@ code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--
   .js body::after { content: ""; position: fixed; inset: var(--header-h) 0 0 0; z-index: 50; background: rgba(4, 8, 15, .45); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility 0s linear var(--dur); }
   .js body.nav-open::after { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease); }
 }
+
+/* ---------- Free claim help card ---------- */
+.help-slot { margin-top: var(--s-8); }
+.help-slot-top { margin-top: 0; margin-bottom: var(--s-8); }
+.help-card { overflow: hidden; border-color: color-mix(in srgb, var(--primary) 28%, var(--border)); background:
+  radial-gradient(120% 140% at 0% 0%, var(--primary-soft) 0%, transparent 55%),
+  radial-gradient(90% 120% at 100% 100%, var(--accent-soft) 0%, transparent 60%), var(--surface); }
+.help-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+.help-head { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: start; }
+.help-tile { width: 48px; height: 48px; }
+.help-tile .i { width: 24px; height: 24px; }
+.help-intro > * + * { margin-top: var(--s-3); }
+.help-title { font-size: var(--fs-2xl); }
+.help-intro .muted { max-width: 64ch; }
+.help-reason { display: inline-flex; color: var(--success); font-weight: 600; }
+.help-points { list-style: none; display: grid; gap: var(--s-4); margin: var(--s-6) 0 0; padding: 0; }
+@media (min-width: 768px) { .help-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } .help-head { gap: var(--s-5); } }
+.help-points li { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4); border: 1px solid var(--border); border-radius: var(--r-md); background: color-mix(in srgb, var(--surface) 80%, transparent); font-size: var(--fs-sm); color: var(--text-2); line-height: 1.55; }
+.help-points strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+.help-pt-icon { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--primary-soft); color: var(--primary-text); }
+.help-warn { margin-top: var(--s-5); }
+.help-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+.help-actions .btn { gap: var(--s-2); }
+@media (max-width: 539px) { .help-actions .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; height: auto; min-height: 52px; padding-block: var(--s-3); padding-inline: var(--s-4); } .help-head { grid-template-columns: 1fr; } }
+.help-note { margin-top: var(--s-3); }
+.help-card .cite + .cite { margin-top: var(--s-2); }
+.help-card.is-recommended { box-shadow: var(--shadow-lg); }
+.help-card [hidden] { display: none !important; }

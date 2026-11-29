@@ -23,7 +23,10 @@ const SOURCES = {
   tamp: { title: "TRICARE — Transitional Assistance Management Program", url: "https://www.tricare.mil/Plans/SpecialPrograms/TAMP", reviewed: "2026-11-28" },
   dfasRet: { title: "DFAS — Estimate your retired pay", url: "https://www.dfas.mil/RetiredMilitary/plan/estimate/" },
   brs: { title: "DoD — Blended Retirement System", url: "https://militarypay.defense.gov/BlendedRetirement/" },
-  sbp: { title: "DFAS — Survivor Benefit Plan", url: "https://www.dfas.mil/RetiredMilitary/survivors/sbp/" }
+  sbp: { title: "DFAS — Survivor Benefit Plan", url: "https://www.dfas.mil/RetiredMilitary/survivors/sbp/" },
+  vaFindRep: { title: "VA.gov — Find a VA accredited representative or VSO", url: "https://www.va.gov/get-help-from-accredited-representative/find-rep/", reviewed: "2026-11-28" },
+  vaRepFaq: { title: "VA.gov — VA accredited representative FAQs", url: "https://www.va.gov/resources/va-accredited-representative-faqs/", pageUpdated: "August 8, 2024", reviewed: "2026-11-28" },
+  vfwClaims: { title: "VFW — VA Claims & Separation Benefits (National Veterans Service)", url: "https://www.vfw.org/assistance/va-claims-separation-benefits", reviewed: "2026-11-28" }
 };
 
 /* ---------- VA disability compensation, 2026 rates, effective Dec 1, 2025 ----------
@@ -218,6 +221,12 @@ function rankBenefits(p, today) {
     else if (sepLeft > 180 && sepLeft <= 730) add("bdd", 7, `Your BDD window opens ${fmtDate(shiftDate(p.sepDate, -180))}`);
     else if (sepLeft > 730) add("bdd", 3, "Plan ahead: BDD opens 180 days before separation");
   } else if (isActive) add("bdd", 5, "Add your separation date to see your BDD window");
+  // Free, accredited claim help — relevant to almost everyone who files
+  if (isActive && sepLeft !== null && sepLeft >= 90 && sepLeft <= 730) add("claim-help", 6, "A free VSO representative can help prepare your BDD claim");
+  else if (isActive) add("claim-help", 4, "A free VSO representative can help you file before you separate");
+  if (r === null && ["veteran","retiree","gray","guard"].includes(st)) add("claim-help", 4, "Free accredited help filing your first claim");
+  if (r !== null && r > 0 && r < 100) add("claim-help", 3, "Free help with increases, new conditions or decision reviews");
+  if (st === "survivor" || st === "spouse") add("claim-help", 2, "VSOs also help families and survivors with claims");
   if (r === null && st && st !== "spouse" && st !== "survivor") add("itf", 5, "No rating yet — an intent to file can protect your effective date");
   if (r !== null && r > 0 && r < 100) add("supplemental", 2, "If you have new evidence about a prior decision");
   if (r !== null && r >= 30 && dep) add("add-dependents", 7, "Rated 30%+ with dependents — make sure VA has them on file");
@@ -256,6 +265,7 @@ function rankBenefits(p, today) {
 }
 
 const FEDERAL_BENEFITS = [
+  {id:"claim-help", category:"VA Disability", title:"Get Free Help With Your Claim (Accredited Representatives)", summary:"VA-accredited Veterans Service Organization (VSO) representatives — from groups like the VFW, DAV and American Legion — can help you gather evidence, file a claim, or request a decision review. VA says their services on your claim are always free.", eligibility:"Any Veteran, service member, family member or survivor with a VA benefit claim. VA also accredits attorneys and claims agents, who may charge fees only after VA decides your initial claim.", how:"Search VA's Find a VA accredited representative tool by ZIP code, confirm the person is accredited, then appoint them (VA Form 21-22 for a VSO). Never pay anyone to help file your initial claim.", source:"https://www.va.gov/get-help-from-accredited-representative/find-rep/", verified:"2026-11-28"},
   {id:"bdd", category:"VA Disability", title:"Benefits Delivery at Discharge (BDD)", summary:"File a disability claim before you separate so a decision can arrive sooner. Window: 180 to 90 days before your separation date.", eligibility:"Full-time active duty (incl. Guard, Reserve, Coast Guard) with a known separation date 180–90 days away, available for VA exams within 45 days of filing.", how:"File online or with an accredited rep and include the Separation Health Assessment Part A self-assessment.", source:"https://www.va.gov/disability/how-to-file-claim/when-to-file/pre-discharge-claim/", verified:"2026-11-28"},
   {id:"itf", category:"VA Disability", title:"Intent to File", summary:"Tells VA you plan to file a claim, which can preserve an earlier effective date while you gather evidence.", eligibility:"Anyone planning to file for disability compensation or pension.", how:"Submit an intent to file online, by phone, or with an accredited representative.", source:"https://www.va.gov/resources/your-intent-to-file-a-va-claim/", verified:"2026-11-28"},
   {id:"supplemental", category:"VA Disability", title:"Supplemental Claim", summary:"Ask VA to review a prior decision using new and relevant evidence. Check effective-date rules before delaying.", eligibility:"You received a VA decision and have new and relevant evidence.", how:"File VA Form 20-0995 online or with an accredited representative.", source:"https://www.va.gov/decision-reviews/supplemental-claim/", verified:"2026-11-28"},

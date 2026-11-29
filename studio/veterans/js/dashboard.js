@@ -85,12 +85,13 @@
     if (r !== null && r >= 30 && (p.hasSpouse || p.kidsUnder18 || p.kidsSchool || p.parents)) s.push(`<strong>Confirm VA has your dependents</strong> on file so you're paid the dependent rate.`);
     if (p.status === "active-retiring") s.push(`<strong>Decide on SBP</strong>${p.hasSpouse ? " with your spouse" : ""} before your retirement date.`);
     if (p.state && STATE_BENEFITS[p.state]) STATE_BENEFITS[p.state].slice(0, 2).forEach(b => s.push(`<strong>${esc(STATE_LABEL[p.state])}:</strong> review ${extLink(b.source, esc(b.title))}.`));
-    s.push(`<strong>Verify everything</strong> on VA.gov or with an ${extLink("https://www.va.gov/ogc/apps/accreditation/index.asp", "accredited representative")}.`);
+    s.push(`<strong>Verify everything</strong> on VA.gov or with an ${extLink(SOURCES.vaFindRep.url, "accredited representative")}.`);
     return `<div class="card span-7 fade-in"><p class="kpi-label">${icon("flag", "i i-sm")} Recommended next steps</p><ol class="steps">${s.slice(0, 6).map(x => `<li>${x}</li>`).join("")}</ol></div>`;
   }
 
   function recs(ranked) {
     if (!ranked.length) return `<div class="card span-12"><div class="empty"><span class="icon-tile">${icon("compass")}</span><h3 class="h3">Add your status to see matches</h3><p>Your current answers don't point to specific benefits yet. Choose your status above, or <a href="benefits.html">browse everything</a>.</p></div></div>`;
+    ranked = ranked.filter(x => x.benefit.id !== "claim-help");   // shown in its own card below
     const top = ranked.slice(0, 6);
     const cards = top.map((x, i) => {
       const b = x.benefit, strong = x.score >= 7;
@@ -103,10 +104,21 @@
       <div class="grid grid-3" >${cards}</div></div>`;
   }
 
+  /* The free-claim-help card is always visible; answers only add a "Recommended for you" note. */
+  function personalizeHelp(ranked) {
+    const card = $("#claim-help-dash"); if (!card) return;
+    const hit = (ranked || []).find(x => x.benefit.id === "claim-help");
+    const badge = $(".help-for-you", card), reason = $(".help-reason", card);
+    badge.hidden = !hit; reason.hidden = !hit;
+    reason.textContent = hit && hit.reasons.length ? hit.reasons[0] + "." : "";
+    card.classList.toggle("is-recommended", !!hit);
+  }
+
   function render() {
     const p = loadProfile();
-    if (!hasAnswers(p)) { emptyState(); return; }
+    if (!hasAnswers(p)) { emptyState(); personalizeHelp(null); return; }
     const ranked = rankBenefits(p);
+    personalizeHelp(ranked);
     const chips = [p.status && STATUS_LABEL[p.status], p.branch, p.rating && (p.rating === "tdiu" ? "TDIU" : p.rating + "% rating"), p.state && STATE_LABEL[p.state],
       p.hasSpouse && "Spouse", (p.kidsUnder18 + p.kidsSchool) && `${p.kidsUnder18 + p.kidsSchool} child${p.kidsUnder18 + p.kidsSchool > 1 ? "ren" : ""}`,
       p.parents && `${p.parents} parent${p.parents > 1 ? "s" : ""}`, p.education && EDU_LABEL[p.education], ...(p.goals || []).map(g => GOAL_LABEL[g])].filter(Boolean);
