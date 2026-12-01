@@ -107,3 +107,44 @@ progress::-moz-progress-bar { background: var(--primary); border-radius: 20px; }
 html:not(.js) .tab-panel[hidden] { display:block; }
 @media(prefers-reduced-motion:reduce) { .journey-notice { animation:none; } progress::-webkit-progress-value { transition:none; } }
 @media print { .journey-notice,.journey-header,.journey-controls button,.benefit-journey .btn,.calc-journey input { display:none!important; } }
+
+/* Dawn restyle: climbing path on the journey section, status chips, mono step labels */
+#journey {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(180deg, transparent 0%, transparent 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 180' fill='none'%3E%3Cpath d='M-10 160 C 80 158, 140 150, 200 128 S 320 96, 400 88 S 560 70, 670 42 S 750 22, 820 16' stroke='%23C9A24A' stroke-width='1.25' stroke-linecap='round' opacity='0.42'/%3E%3Cpath d='M-10 168 C 90 166, 160 154, 230 138 S 360 108, 450 100 S 600 78, 820 28' stroke='%2310244C' stroke-width='1' opacity='0.22'/%3E%3Ccircle cx='790' cy='18' r='5' fill='%23E0C070' opacity='0.7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: min(720px, 100%) 140px;
+}
+#journey > .section-head { position: relative; z-index: 1; padding-top: var(--s-2); }
+.journey-ranks li {
+  border-top: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 6px 10px;
+  font-family: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: .68rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-align: center;
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+}
+.journey-ranks li.current {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.journey-ranks li.passed {
+  border-color: color-mix(in srgb, var(--gold, #C9A24A) 40%, var(--border));
+  color: var(--text-2);
+}
+.journey-header {
+  border-radius: var(--r-full);
+  border-color: rgba(245, 239, 227, .18);
+}
+@media (prefers-reduced-motion: reduce) {
+  #journey { background-attachment: scroll; }
+}

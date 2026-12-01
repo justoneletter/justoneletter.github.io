@@ -44,7 +44,7 @@ function setNav(open, focusBack) {
   navBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   nav.classList.toggle("open", open);
   document.body.classList.toggle("nav-open", open);
-  if (open) { const first = nav.querySelector("a"); first && first.focus(); }
+  if (open) { const first = nav.querySelector("a"); first && first.focus({ preventScroll: true }); }
   else if (focusBack) navBtn.focus();
 }
 if (navBtn && nav) {

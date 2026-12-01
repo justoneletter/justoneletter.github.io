@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Ground — Couples Conflict &amp; Communication Tool</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F5EFE3;
+      --bg-canvas-accent: radial-gradient(circle at 50% 0%, rgba(16, 36, 76, 0.08), transparent 48%),
+                          radial-gradient(circle at 72% 8%, rgba(201, 162, 74, 0.08), transparent 40%);
+      --bg-surface: #FBF7F0;
+      --bg-subtle: #EDE6D4;
+      --bg-header: rgba(7, 10, 22, 0.52);
+      --border-hairline: rgba(7, 10, 22, 0.10);
+      --border-strong: rgba(7, 10, 22, 0.16);
+      --text-primary: #0C1220;
+      --text-secondary: #3A4254;
+      --text-muted: #5A6274;
+      --brand: #15223E;
+      --brand-hover: #0C1528;
+      --brand-soft: rgba(21, 34, 62, 0.08);
+      --brand-border: rgba(21, 34, 62, 0.22);
+      --brand-text: #15223E;
+      --accent: #C9A24A;
+      --accent-soft: rgba(201, 162, 74, 0.16);
+      --accent-border: rgba(201, 162, 74, 0.28);
+      --accent-text: #6F5414;
+      --warn-bg: #FDF7EC;
+      --warn-border: #EED4A6;
+      --warn-text: #6E4A13;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-text: #B91C1C;
+      --shadow-sm: 0 1px 2px rgba(20, 28, 25, 0.04);
+      --shadow-card: 0 1px 2px rgba(20, 28, 25, 0.03), 0 12px 32px -12px rgba(20, 28, 25, 0.07);
+      --shadow-modal: 0 24px 60px -12px rgba(15, 22, 19, 0.22);
+      --ring: rgba(45, 90, 76, 0.24);
+    }
+
+    html.dark {
+      --bg-canvas: #070A16;
+      --bg-canvas-accent: radial-gradient(circle at 50% 0%, rgba(16, 36, 76, 0.35), transparent 48%),
+                          radial-gradient(circle at 72% 8%, rgba(201, 162, 74, 0.10), transparent 40%);
+      --bg-surface: #0E1524;
+      --bg-subtle: #121B2E;
+      --bg-header: rgba(7, 10, 22, 0.72);
+      --border-hairline: rgba(245, 239, 227, 0.10);
+      --border-strong: rgba(245, 239, 227, 0.16);
+      --text-primary: #F5EFE3;
+      --text-secondary: #C9C1B2;
+      --text-muted: #9A9386;
+      --brand: #E0C070;
+      --brand-hover: #F5EFE3;
+      --brand-soft: rgba(224, 192, 112, 0.12);
+      --brand-border: rgba(224, 192, 112, 0.30);
+      --brand-text: #E0C070;
+      --accent: #E0C070;
+      --accent-soft: rgba(201, 162, 74, 0.15);
+      --accent-border: rgba(201, 162, 74, 0.32);
+      --accent-text: #E0C070;
+      --warn-bg: rgba(217, 155, 67, 0.12);
+      --warn-border: rgba(217, 155, 67, 0.30);
+      --warn-text: #F2CC8F;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.30);
+      --danger-text: #FCA5A5;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 36px -14px rgba(0, 0, 0, 0.48);
+      --shadow-modal: 0 28px 64px -12px rgba(0, 0, 0, 0.65);
+      --ring: rgba(95, 166, 142, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-canvas-accent);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-display {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.9rem;
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+    html.dark .btn-primary {
+      color: #070A16;
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--brand-hover);
+      box-shadow: 0 6px 18px -6px rgba(45, 90, 76, 0.45);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-ghost {
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn-danger-soft:hover {
+      opacity: 0.88;
+    }
+
+    .field-input {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .field-input::placeholder {
+      color: var(--text-muted);
+    }
+    .field-input:hover {
+      border-color: var(--border-strong);
+    }
+    .field-input:focus {
+      outline: none;
+      background-color: var(--bg-surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3.5px var(--ring);
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .chip-btn.selected {
+      background-color: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px -2px rgba(45, 90, 76, 0.35);
+    }
+    html.dark .chip-btn.selected {
+      color: #0D1613;
+      font-weight: 600;
+    }
+
+    /* Custom Apple-style Switch */
+    .switch-track {
+      width: 2.5rem;
+      height: 1.4rem;
+      border-radius: 9999px;
+      background-color: var(--border-strong);
+      position: relative;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .switch-thumb {
+      width: 1.05rem;
+      height: 1.05rem;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      position: absolute;
+      top: 0.175rem;
+      left: 0.175rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input:checked + .switch-track {
+      background-color: var(--brand);
+    }
+    input:checked + .switch-track .switch-thumb {
+      transform: translateX(1.1rem);
+    }
+    input:focus-visible + .switch-track {
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border-hairline) 50%, var(--bg-subtle) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite linear;
+      border-radius: 0.65rem;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+  
+    /* Common Ground — elegant dawn polish (draft).
+       CSS only: navy → warm rose-gold dawn, Instrument Serif display,
+       Inter body, mono for tiny labels. No RunAds art. No Krea veterans art
+       (different product). Hook: .cg-dawn-sky. All logic and copy unchanged. */
+
+    :root {
+      --cg-navy: #070A16;
+      --cg-navy-2: #14101C;
+      --cg-rose: #C4897A;
+      --cg-rose-gold: #E0B396;
+      --cg-gold: #C9A24A;
+      --cg-gold-soft: #E8C9A0;
+      --cg-cream: #F5EFE3;
+      --space: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: 0;
+      line-height: 1.65;
+    }
+
+    .font-display,
+    .cg-hero-title,
+    h2.font-display,
+    h2.cg-hero-title {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif !important;
+      font-weight: 400;
+      letter-spacing: 0.012em;
+      line-height: 1.22;
+      font-style: normal;
+    }
+    .cg-hero-title {
+      font-size: clamp(2.75rem, 2rem + 3vw, 4.25rem) !important;
+      line-height: 1.18 !important;
+      letter-spacing: 0.016em !important;
+      max-width: 18ch;
+      margin-inline: auto;
+    }
+    .cg-hero-title .italic {
+      font-family: "Instrument Serif", Georgia, serif !important;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--cg-gold-soft) !important;
+    }
+
+    /* Mono only for tiny labels / counters / codes — not the header subtitle */
+    .font-mono-code,
+    label.uppercase,
+    .cg-header nav[aria-label="Progress"] span,
+    #privacy-badge {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.06em;
+    }
+    #privacy-badge { letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* Dawn sky: deep navy into warm rose-gold */
+    .cg-dawn-sky {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: min(70vh, 640px);
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      /* CSS rose-gold dawn remains the fallback if the art does not load */
+      background-color: var(--cg-navy);
+      background-image:
+        radial-gradient(ellipse 80% 48% at 50% 92%, rgba(224, 179, 150, .55), transparent 64%),
+        radial-gradient(circle at 50% 84%, rgba(232, 201, 160, .4) 0%, transparent 22%),
+        radial-gradient(ellipse 50% 30% at 18% 30%, rgba(196, 137, 122, .14), transparent 70%),
+        linear-gradient(180deg, #070A16 0%, #14101C 26%, #2A1C28 52%, #6A3E3A 74%, #C4897A 88%, #E8C9A0 95%, #F5EFE3 100%);
+    }
+    .cg-dawn-sky picture,
+    .cg-dawn-sky img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      /* Keep the open sky and left side for the headline; sit the horizon lower */
+      object-position: center 38%;
+    }
+    .cg-dawn-sky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      /* Light top wash for AA cream type, fade to cream so the form card lands cleanly */
+      background:
+        linear-gradient(180deg, rgba(7, 10, 22, 0.22) 0%, rgba(7, 10, 22, 0.06) 28%, transparent 48%),
+        linear-gradient(180deg, transparent 62%, rgba(245, 239, 227, 0.55) 84%, #F5EFE3 100%);
+    }
+    html.dark .cg-dawn-sky {
+      height: min(58vh, 520px);
+      background-image:
+        radial-gradient(ellipse 80% 48% at 50% 90%, rgba(224, 179, 150, .38), transparent 64%),
+        radial-gradient(circle at 50% 82%, rgba(232, 201, 160, .28) 0%, transparent 22%),
+        linear-gradient(180deg, #070A16 0%, #14101C 34%, #2A1C28 62%, #1A1420 100%);
+    }
+    html.dark .cg-dawn-sky::after {
+      background:
+        linear-gradient(180deg, rgba(7, 10, 22, 0.28) 0%, rgba(7, 10, 22, 0.08) 28%, transparent 50%),
+        linear-gradient(180deg, transparent 62%, rgba(7, 10, 22, 0.55) 86%, #070A16 100%);
+    }
+    @media (max-width: 640px) {
+      .cg-dawn-sky img { object-position: center 32%; }
+    }
+    body { position: relative; }
+    header.cg-header, main, footer { position: relative; z-index: 1; }
+    main { padding-top: calc(var(--space) * 5); padding-bottom: calc(var(--space) * 8); }
+
+    /* Frosted pill header */
+    .cg-header {
+      background: transparent;
+      border: 0;
+      padding: 16px 16px 0;
+    }
+    .cg-header-bar {
+      border-radius: 999px;
+      background: rgba(7, 10, 22, 0.42);
+      backdrop-filter: saturate(160%) blur(20px);
+      -webkit-backdrop-filter: saturate(160%) blur(20px);
+      border: 1px solid rgba(201, 162, 74, 0.28);
+      box-shadow: 0 1px 0 rgba(245, 239, 227, 0.08) inset, 0 16px 36px -24px rgba(7, 10, 22, 0.6);
+    }
+    .cg-header h1 {
+      font-family: "Instrument Serif", Georgia, serif !important;
+      font-weight: 400 !important;
+      font-size: 1.125rem !important;
+      letter-spacing: 0.02em;
+      color: var(--cg-cream) !important;
+      white-space: nowrap;
+    }
+    .cg-header #header-subtitle {
+      color: var(--cg-gold-soft) !important;
+      opacity: 0.9;
+      font-size: 10px !important;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cg-header .btn-ghost { color: var(--cg-cream); }
+    .cg-header .btn-ghost:hover { background-color: rgba(245, 239, 227, 0.08); color: var(--cg-cream); }
+    .cg-header .btn-secondary {
+      background: transparent;
+      color: var(--cg-cream);
+      border-color: rgba(201, 162, 74, 0.35);
+    }
+    .cg-header .btn-secondary:hover { background: rgba(245, 239, 227, 0.08); }
+    .cg-header .btn-danger-soft {
+      background: transparent;
+      border-color: rgba(245, 239, 227, 0.2);
+      color: var(--cg-cream);
+    }
+    .cg-header-bar > .flex.items-center.gap-3 > div.w-9 {
+      border: 1px solid rgba(201, 162, 74, 0.45);
+      background: linear-gradient(160deg, #2A1C28, #070A16) !important;
+      color: var(--cg-gold-soft) !important;
+      border-radius: 999px;
+      box-shadow: 0 0 0 1px rgba(7, 10, 22, 0.4), 0 0 24px rgba(201, 162, 74, 0.18);
+    }
+    .cg-header-bar + div { padding-top: 8px; }
+    .cg-header nav[aria-label="Progress"] { padding-inline: 8px; font-size: 10px; }
+
+    /* Hero */
+    .cg-hero {
+      position: relative;
+      color: var(--cg-cream);
+      padding-top: calc(var(--space) * 6);
+      padding-bottom: calc(var(--space) * 7);
+    }
+    .cg-hero-title { color: var(--cg-cream) !important; }
+    .cg-hero p {
+      color: rgba(245, 239, 227, 0.86) !important;
+      font-size: 1.05rem !important;
+      line-height: 1.7 !important;
+      max-width: 38em;
+    }
+    .cg-hero .rounded-full {
+      background: rgba(7, 10, 22, 0.28) !important;
+      color: var(--cg-gold-soft) !important;
+      border-color: rgba(201, 162, 74, 0.35) !important;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 10px !important;
+    }
+    /* Thin gold divider under the display title */
+    .cg-hero-title::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 1px;
+      margin: 1.35rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--cg-gold), transparent);
+      box-shadow: 0 0 12px rgba(201, 162, 74, 0.55);
+    }
+
+    /* Frosted-glass cards with inner glow */
+    .surface-card {
+      background: rgba(251, 247, 240, 0.72);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(201, 162, 74, 0.32);
+      border-radius: 24px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.7) inset,
+        0 0 0 1px rgba(245, 239, 227, 0.25) inset,
+        0 24px 48px -28px rgba(7, 10, 22, 0.22);
+    }
+    html.dark .surface-card {
+      background: rgba(14, 21, 36, 0.72);
+      border-color: rgba(201, 162, 74, 0.22);
+      box-shadow:
+        0 1px 0 rgba(232, 201, 160, 0.08) inset,
+        0 24px 48px -28px rgba(0, 0, 0, 0.55);
+    }
+    .surface-subtle {
+      background: rgba(245, 239, 227, 0.55);
+      border: 1px solid rgba(201, 162, 74, 0.18);
+    }
+
+    /* Pill controls + 8px rhythm */
+    .btn-primary, .btn-secondary, .btn-ghost, .btn-danger-soft,
+    .cg-header .btn-secondary, button.rounded-xl, .chip-btn {
+      border-radius: 999px;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.16s ease;
+    }
+    .btn-primary {
+      background-color: var(--cg-cream);
+      color: var(--cg-navy);
+      border: 1px solid var(--cg-cream);
+      box-shadow: 0 8px 24px -12px rgba(7, 10, 22, 0.35);
+      letter-spacing: 0.02em;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #ffffff;
+      box-shadow: 0 10px 28px -10px rgba(7, 10, 22, 0.4);
+    }
+    html.dark .btn-primary { background-color: var(--cg-cream); color: var(--cg-navy); }
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(201, 162, 74, 0.4);
+    }
+
+    /* Refined inputs + gold focus rings */
+    .field-input {
+      border-radius: 16px;
+      border: 1px solid rgba(201, 162, 74, 0.28);
+      background: rgba(245, 239, 227, 0.62);
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .field-input:hover { border-color: rgba(201, 162, 74, 0.55); }
+    .field-input:focus {
+      outline: none;
+      background-color: var(--cg-cream);
+      border-color: var(--cg-gold);
+      box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.28);
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--cg-gold);
+      outline-offset: 3px;
+    }
+
+    /* Elegant footer + monogram ornament */
+    footer.cg-footer {
+      background: transparent !important;
+      border-top: 0 !important;
+      position: relative;
+      padding-top: calc(var(--space) * 6);
+      padding-bottom: calc(var(--space) * 6);
+    }
+    footer.cg-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(32rem, 70%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cg-gold), transparent);
+    }
+    footer.cg-footer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      background-color: var(--cg-cream);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='13' fill='%23F5EFE3' stroke='%23C9A24A' stroke-width='1'/%3E%3Ctext x='14' y='19' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-size='14' fill='%236F5414'%3EC%3C/text%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 28px 28px;
+      border-radius: 999px;
+      box-shadow: 0 0 0 6px var(--bg-canvas);
+    }
+    html.dark footer.cg-footer::after {
+      color: var(--cg-gold-soft);
+      background: var(--cg-navy);
+      box-shadow: 0 0 0 6px var(--bg-canvas);
+    }
+
+    /* Initial / empty setup state: generous space around the first card */
+    .cg-hero + .surface-card { margin-top: calc(var(--space) * 1); }
+    #app-root .animate-fade-up { padding-bottom: calc(var(--space) * 2); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-fade-up, .skeleton { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 640px) {
+      .cg-header { padding: 8px 8px 0; }
+      .cg-header-bar { border-radius: 22px; }
+      .cg-hero { padding-top: calc(var(--space) * 3); padding-bottom: calc(var(--space) * 4); }
+    }
+
+    .cg-privacy-banner {
+      background: rgba(7, 10, 22, 0.48) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(201, 162, 74, 0.35) !important;
+      color: #F5EFE3 !important;
+      border-radius: 999px;
+    }
+    .cg-privacy-banner strong { color: #E8C9A0; }
+
+    @media (max-width: 640px) {
+      .cg-header-bar .truncate {
+        overflow: visible;
+        white-space: normal;
+        min-width: 0;
+      }
+      .cg-header #header-subtitle { display: none; }
+      .cg-header h1 {
+        font-size: 1.05rem !important;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="cg-dawn-sky" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/common-ground-hero-mobile.webp" type="image/webp">
+      <img src="assets/common-ground-hero.webp" alt="" width="2560" height="1440" decoding="async">
+    </picture>
+  </div>
+
+  <!-- Refined Sticky Header -->
+  <header class="cg-header sticky top-0 z-30">
+    <div class="cg-header-bar max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="background: linear-gradient(135deg, var(--brand), var(--brand-hover)); color: #FFFFFF;" aria-hidden="true">
+          <i data-lucide="messages-square" class="w-4 h-4"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-[17px] font-semibold tracking-tight leading-tight" style="color: var(--text-primary);">Common Ground</h1>
+          <p class="text-[11px] truncate" style="color: var(--text-muted);" id="header-subtitle">Structured conflict reflection for couples</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="btn-theme-toggle" class="p-2 rounded-xl btn-ghost" aria-label="Toggle dark mode" title="Toggle theme">
+          <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="btn-view-prompt" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 sm:px-3 py-2 rounded-xl btn-secondary">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 opacity-75"></i>
+          <span class="hidden sm:inline">AI Prompt</span>
+        </button>
+        <button type="button" id="btn-ai-settings" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 sm:px-3 py-2 rounded-xl btn-secondary">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 opacity-75"></i>
+          <span class="hidden sm:inline">Model</span>
+        </button>
+        <button type="button" id="btn-delete-all" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 sm:px-3 py-2 rounded-xl btn-danger-soft" title="Delete everything">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Delete Everything</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean Progress Stepper -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-3">
+      <nav aria-label="Progress" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" id="progress-steps"></nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div id="app-root"></div>
+  </main>
+
+  <!-- Grounded Footer -->
+  <footer class="cg-footer border-t mt-auto" style="border-color: var(--border-hairline); background-color: var(--bg-subtle);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs" style="color: var(--text-secondary);">
+      <p class="leading-relaxed">Based on Gottman's Four Horsemen and the SEEN communication steps. Not a substitute for a licensed couples therapist.</p>
+      <div class="flex items-center gap-2 shrink-0 px-3 py-1.5 rounded-full" style="background-color: var(--brand-soft); color: var(--brand-text);">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+        <span id="privacy-badge" class="font-medium text-[11px]">Held in memory only</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity">
+    <div id="modal-box" class="rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-fade-up" style="background-color: var(--bg-surface); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-modal);">
+      <div class="px-6 py-4 border-b flex items-center justify-between" style="border-color: var(--border-hairline);">
+        <h2 id="modal-title" class="text-base font-semibold" style="color: var(--text-primary);"></h2>
+        <button type="button" id="modal-close" class="p-1.5 rounded-lg btn-ghost" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto text-sm space-y-4" style="color: var(--text-primary);"></div>
+      <div id="modal-footer" class="px-6 py-4 border-t flex justify-end gap-2.5" style="border-color: var(--border-hairline); background-color: var(--bg-subtle);"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full text-xs font-medium shadow-xl flex items-center gap-2" style="background-color: var(--text-primary); color: var(--bg-surface);"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'common_ground_session_v1';
+      const THEME_KEY = 'common_ground_theme_v1';
+
+      const FEELING_WORDS = [
+        'Hurt', 'Unheard', 'Overwhelmed', 'Lonely', 'Frustrated',
+        'Anxious', 'Disappointed', 'Exhausted', 'Dismissed', 'Scared',
+        'Sad', 'Defensive', 'Hopeful', 'Stuck'
+      ];
+
+      const HORSEMEN_DEFS = {
+        Criticism: {
+          name: 'Criticism',
+          def: 'Attacks your partner\'s character or personality instead of addressing a specific behavior.',
+          antidoteTitle: 'Gentle Startup',
+          antidote: 'Describe the specific situation without blame, share what you feel, and state what you need.',
+          colorVar: 'amber'
+        },
+        Contempt: {
+          name: 'Contempt',
+          def: 'Mockery, sarcasm, eye-rolling language, superiority, or name-calling.',
+          antidoteTitle: 'Appreciation & Respect',
+          antidote: 'Build a culture of appreciation and respect; express your own feelings rather than putting your partner down.',
+          colorVar: 'rose'
+        },
+        Defensiveness: {
+          name: 'Defensiveness',
+          def: 'Self-protection through counter-blame, excuses, or "yes, but" responses.',
+          antidoteTitle: 'Take Responsibility',
+          antidote: 'Take responsibility for even a small part of the problem, and hear your partner\'s concern before explaining.',
+          colorVar: 'orange'
+        },
+        Stonewalling: {
+          name: 'Stonewalling',
+          def: 'Shutting down, withdrawing, or refusing to engage when overwhelmed.',
+          antidoteTitle: 'Physiological Self-Soothing',
+          antidote: 'Take a break of at least 20 minutes to calm your body, and agree on a specific time to return to the conversation.',
+          colorVar: 'slate'
+        }
+      };
+
+      const SAFETY_KEYWORDS = [
+        /\b(hit|hits|hitting|slap|slapped|punch|punched|kick|kicked|choke|choked|strangle|shove|shoved|push me|grabbed me|beat me|physical violence|physically hurt|bruise)\b/i,
+        /\b(threaten|threatened|threats|weapon|gun|knife|kill you|kill me|hurt you|destroy you)\b/i,
+        /\b(stalk|stalking|stalked|tracking my phone|gps tracker|follow me everywhere)\b/i,
+        /\b(coerce|coercion|control my money|won't let me leave|locked me|trapped me|afraid of (him|her|them|my partner)|scared of (him|her|them|my partner)|fear for my safety)\b/i,
+        /\b(suicide|suicidal|kill myself|end my life|self[- ]?harm|cut myself|want to die|better off dead)\b/i
+      ];
+
+      function createEmptyPartner() {
+        return {
+          happened: '',
+          feelingsText: '',
+          feelingChips: [],
+          need: '',
+          quotes: [
+            { speaker: 'me', text: '' },
+            { speaker: 'partner', text: '' }
+          ],
+          intensity: null
+        };
+      }
+
+      function createInitialState() {
+        return {
+          screen: 'setup',
+          partnerAName: '',
+          partnerBName: '',
+          topic: '',
+          privateUntilBothSubmit: true,
+          safetyChecked: false,
+          saveLocally: false,
+          apiKey: '',
+          modelName: 'gemini-2.5-flash',
+          partnerA: createEmptyPartner(),
+          partnerB: createEmptyPartner(),
+          analysis: null,
+          analysisSource: null,
+          analysisError: null,
+          showOriginalEntries: false,
+          twoDeviceMode: false,
+          encryptedPartnerACode: '',
+          generatedShareCode: '',
+          sharePassphrase: '',
+          decryptError: ''
+        };
+      }
+
+      let state = createInitialState();
+
+      // Theme management
+      function initTheme() {
+        let preferred = 'light';
+        try {
+          const savedTheme = localStorage.getItem(THEME_KEY);
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            preferred = savedTheme;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            preferred = 'dark';
+          }
+        } catch (e) {}
+        applyTheme(preferred);
+      }
+
+      function applyTheme(mode) {
+        document.documentElement.classList.toggle('dark', mode === 'dark');
+        const icon = document.getElementById('theme-icon');
+        if (icon) {
+          icon.setAttribute('data-lucide', mode === 'dark' ? 'sun' : 'moon');
+        }
+        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+        refreshIcons();
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Load local storage if user previously opted in
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.saveLocally) {
+            state = Object.assign(createInitialState(), parsed);
+          }
+        }
+      } catch (e) {}
+
+      function persistState() {
+        try {
+          if (state.saveLocally) {
+            const toSave = Object.assign({}, state, {
+              apiKey: '',
+              sharePassphrase: '',
+              generatedShareCode: '',
+              encryptedPartnerACode: ''
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (e) {}
+        updatePrivacyBadge();
+      }
+
+      function updatePrivacyBadge() {
+        const badge = document.getElementById('privacy-badge');
+        if (!badge) return;
+        badge.textContent = state.saveLocally
+          ? 'Entries saved locally (keys & passphrases in-memory only)'
+          : 'Held in memory only';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Web Crypto AES-GCM helpers
+      function bytesToBase64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function base64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function deriveAesKey(passphrase, saltBytes) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('Web Crypto requires an HTTPS connection.');
+        }
+        const enc = new TextEncoder();
+        const keyMaterial = await window.crypto.subtle.importKey(
+          'raw',
+          enc.encode(passphrase),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        return window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      async function encryptSharePayload(payloadObj, passphrase) {
+        const salt = window.crypto.getRandomValues(new Uint8Array(16));
+        const iv = window.crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveAesKey(passphrase, salt);
+        const enc = new TextEncoder();
+        const ciphertext = await window.crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv },
+          key,
+          enc.encode(JSON.stringify(payloadObj))
+        );
+        const packed = {
+          v: 1,
+          salt: bytesToBase64(salt),
+          iv: bytesToBase64(iv),
+          ct: bytesToBase64(new Uint8Array(ciphertext))
+        };
+        return 'CG1:' + bytesToBase64(enc.encode(JSON.stringify(packed)));
+      }
+
+      async function decryptSharePayload(codeStr, passphrase) {
+        const cleaned = codeStr.trim();
+        if (!cleaned.startsWith('CG1:')) {
+          throw new Error('Invalid share code format.');
+        }
+        const dec = new TextDecoder();
+        const packedJson = dec.decode(base64ToBytes(cleaned.slice(4)));
+        const packed = JSON.parse(packedJson);
+        const salt = base64ToBytes(packed.salt);
+        const iv = base64ToBytes(packed.iv);
+        const ct = base64ToBytes(packed.ct);
+        const key = await deriveAesKey(passphrase, salt);
+        const plainBuf = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv },
+          key,
+          ct
+        );
+        return JSON.parse(dec.decode(plainBuf));
+      }
+
+      function checkSafetyRisk() {
+        const fields = [
+          state.topic,
+          state.partnerA.happened, state.partnerA.feelingsText, state.partnerA.need,
+          ...state.partnerA.quotes.map(q => q.text),
+          state.partnerB.happened, state.partnerB.feelingsText, state.partnerB.need,
+          ...state.partnerB.quotes.map(q => q.text)
+        ];
+        const combined = fields.join('\n');
+        return SAFETY_KEYWORDS.some(rx => rx.test(combined));
+      }
+
+      function buildAIPrompt(currentState) {
+        const aName = currentState.partnerAName.trim() || 'Partner A';
+        const bName = currentState.partnerBName.trim() || 'Partner B';
+
+        const formatQuotes = (quotes, speakerSelf, speakerOther) => {
+          const valid = quotes.filter(q => q.text.trim().length > 0);
+          if (!valid.length) return '  (No verbatim quotes entered)';
+          return valid.map((q, i) => {
+            const who = q.speaker === 'me' ? `${speakerSelf} said` : `${speakerOther} said`;
+            return `  ${i + 1}. [${who}]: "${q.text.trim()}"`;
+          }).join('\n');
+        };
+
+        const systemPrompt = `You are a neutral, warm relationship-communication coach. You are not a therapist and you do not diagnose anyone or any relationship. Follow these rules:
+- Balance: give both partners equal space, equal length, and equal warmth. Never take a side, never say who is to blame, never predict whether the relationship will last. Treat every view as real to the person who holds it.
+- Judge words, not people. Say "this quote contains contempt," never "you are contemptuous" or "you are a narcissist." No labels, no diagnoses, no personality types.
+- Work only from what was entered. Quote it exactly. If something is unclear, say so and ask a question instead of guessing.
+
+SAFETY CHECK FIRST:
+If any input mentions physical violence, threats, stalking, coercion or control, fear of a partner, self-harm, or suicide, STOP the analysis immediately. Do not rewrite or coach. Return {"safetyTriggered": true}.
+
+Otherwise, return valid JSON with:
+1. For each quote from each partner:
+   - Four Horsemen check: mark "None", or one or more of "Criticism" (attacks character instead of a specific behavior), "Contempt" (mockery, sarcasm, eye-rolling language, superiority, name-calling), "Defensiveness" (counter-blame, excuses, "yes but"), "Stonewalling" (shutting down, withdrawal, refusing to engage). Give a short reason tied to the exact words, a confidence level ("low", "medium", or "high"), and note that anyone slips into these when flooded.
+   - Antidote for each horseman found:
+     * Criticism -> gentle startup (describe the situation, your feeling, your need, no blame)
+     * Contempt -> build a culture of appreciation and respect
+     * Defensiveness -> take responsibility for even a part
+     * Stonewalling -> physiological self-soothing, take a break of at least 20 minutes and agree when to return
+   - Healthy rewrite of the quote using the SEEN steps:
+     * S (Summarize before you defend): a line that repeats back what the other person said.
+     * E (Empathize with feelings): a line acknowledging their emotional experience.
+     * E (Express emotions, not blame): an "I feel ... when ..." statement.
+     * N (Name needs, not complaints): a clear request for what is wanted.
+     Keep the rewrite in the speaker's own voice and meaning. Do not change their needs or add facts.
+
+2. Shared summary:
+   - overlap: where each partner's feelings and needs overlap.
+   - coreNeedA & coreNeedB: each partner's core need in one sentence, side by side, same format.
+   - horsemenCounts: counts of each horseman for Partner A and Partner B (count only, no ranking of who is worse).
+   - structuredConversation: a suggested structured conversation where Partner A summarizes Partner B's view, Partner B confirms, then swap.
+   - nextSteps: three small next steps — one for Partner A, one for Partner B, and one shared.
+   - takeABreak: true if either partner's intensity is 8 or higher, with a calm 20+ minute break suggestion.`;
+
+        const userPrompt = `Topic: ${currentState.topic.trim() || '(Not specified)'}
+
+=== ${aName} ===
+What happened, from my point of view: ${currentState.partnerA.happened.trim() || '(Not entered)'}
+What I feel: ${[...currentState.partnerA.feelingChips, currentState.partnerA.feelingsText.trim()].filter(Boolean).join(', ') || '(Not entered)'}
+What I need or want: ${currentState.partnerA.need.trim() || '(Not entered)'}
+Intensity (1-10): ${currentState.partnerA.intensity ?? 'Skipped'}
+Exact words said:
+${formatQuotes(currentState.partnerA.quotes, aName, bName)}
+
+=== ${bName} ===
+What happened, from my point of view: ${currentState.partnerB.happened.trim() || '(Not entered)'}
+What I feel: ${[...currentState.partnerB.feelingChips, currentState.partnerB.feelingsText.trim()].filter(Boolean).join(', ') || '(Not entered)'}
+What I need or want: ${currentState.partnerB.need.trim() || '(Not entered)'}
+Intensity (1-10): ${currentState.partnerB.intensity ?? 'Skipped'}
+Exact words said:
+${formatQuotes(currentState.partnerB.quotes, bName, aName)}`;
+
+        return { systemPrompt, userPrompt };
+      }
+
+      function detectHorsemenInQuote(text) {
+        const t = text.trim();
+        const found = [];
+
+        if (/\b(you always|you never|you're so|you are so|selfish|lazy|irresponsible|careless|broken|wrong with you)\b/i.test(t)) {
+          found.push({
+            name: 'Criticism',
+            confidence: 'high',
+            reason: 'The words use global character framing ("always", "never", or a personal label) rather than pointing to one specific moment.'
+          });
+        }
+        if (/\b(pathetic|ridiculous|idiot|stupid|grow up|whatever|eye[- ]?roll|joke|childish|embarrassing|loser|obviously you can't)\b/i.test(t) || /!\s*!/.test(t)) {
+          found.push({
+            name: 'Contempt',
+            confidence: 'medium',
+            reason: 'The phrasing carries a mocking, dismissive, or superior tone toward the other person.'
+          });
+        }
+        if (/\b(yes,? but|yeah,? but|not my fault|you did it too|what about when you|i only did that because|you're the one who|i had to because)\b/i.test(t)) {
+          found.push({
+            name: 'Defensiveness',
+            confidence: 'high',
+            reason: 'The words deflect with counter-blame or an excuse ("yes, but" / "because you...") instead of hearing the concern first.'
+          });
+        }
+        if (/\b(i'm done|done talking|forget it|not talking about this|walk away|shut up|leave me alone|talk to the wall|nothing to say)\b/i.test(t) || t.length <= 4) {
+          found.push({
+            name: 'Stonewalling',
+            confidence: 'medium',
+            reason: 'The response signals shutting down or withdrawing from the conversation, often a sign of feeling flooded.'
+          });
+        }
+
+        return found;
+      }
+
+      function buildSeenRewrite(quoteObj, speakerName, otherName, speakerData, otherData) {
+        const speakerFeelings = [...speakerData.feelingChips, speakerData.feelingsText.trim()].filter(Boolean).join(', ') || 'overwhelmed and unheard';
+        const speakerNeed = speakerData.need.trim() || 'to feel heard and work through this calmly together';
+        const otherTopicHint = otherData.need.trim()
+          ? `that you're wanting ${otherData.need.trim().replace(/\.$/, '')}`
+          : 'that this has been weighing on you too';
+
+        return {
+          S: `What I'm hearing from you, ${otherName}, is ${otherTopicHint}, and that this moment felt really heavy for you.`,
+          E_empathize: `It makes sense that you'd feel ${otherData.feelingChips[0] ? otherData.feelingChips[0].toLowerCase() : 'frustrated'} when things play out like this.`,
+          E_express: `From my side, I feel ${speakerFeelings.toLowerCase()} when "${quoteObj.text.trim()}" comes up between us.`,
+          N: `What I'd really like right now is ${speakerNeed.replace(/\.$/, '').toLowerCase()}.`
+        };
+      }
+
+      function runLocalAnalysis(currentState) {
+        const aName = currentState.partnerAName.trim() || 'Partner A';
+        const bName = currentState.partnerBName.trim() || 'Partner B';
+
+        const analyzePartnerQuotes = (partnerData, selfName, otherName, otherData) => {
+          const validQuotes = partnerData.quotes.filter(q => q.text.trim().length > 0);
+          return validQuotes.map(q => {
+            const horsemen = detectHorsemenInQuote(q.text);
+            const speakerLabel = q.speaker === 'me' ? `${selfName} said` : `${otherName} said`;
+            const targetName = q.speaker === 'me' ? otherName : selfName;
+            const speakerObj = q.speaker === 'me' ? partnerData : otherData;
+            const listenerObj = q.speaker === 'me' ? otherData : partnerData;
+            return {
+              quote: q.text.trim(),
+              speakerLabel,
+              horsemen,
+              floodingNote: 'Anyone can slip into these patterns when emotionally flooded.',
+              seen: buildSeenRewrite(q, q.speaker === 'me' ? selfName : otherName, targetName, speakerObj, listenerObj)
+            };
+          });
+        };
+
+        const aResults = analyzePartnerQuotes(currentState.partnerA, aName, bName, currentState.partnerB);
+        const bResults = analyzePartnerQuotes(currentState.partnerB, bName, aName, currentState.partnerA);
+
+        const countHorsemen = (results) => {
+          const counts = { Criticism: 0, Contempt: 0, Defensiveness: 0, Stonewalling: 0 };
+          results.forEach(r => r.horsemen.forEach(h => {
+            if (counts[h.name] !== undefined) counts[h.name]++;
+          }));
+          return counts;
+        };
+
+        const aFeel = [...currentState.partnerA.feelingChips, currentState.partnerA.feelingsText.trim()].filter(Boolean);
+        const bFeel = [...currentState.partnerB.feelingChips, currentState.partnerB.feelingsText.trim()].filter(Boolean);
+        const sharedChips = currentState.partnerA.feelingChips.filter(c => currentState.partnerB.feelingChips.includes(c));
+
+        const overlapText = sharedChips.length
+          ? `Both ${aName} and ${bName} named feeling ${sharedChips.join(', ').toLowerCase()}, and both are asking to be heard without escalation around "${currentState.topic.trim() || 'this topic'}".`
+          : `Both ${aName} and ${bName} are carrying real stress around "${currentState.topic.trim() || 'this topic'}" and both want a calmer, more connected way to talk about it.`;
+
+        const coreNeedA = `${aName} needs ${currentState.partnerA.need.trim() ? currentState.partnerA.need.trim().replace(/\.$/, '') : 'to feel heard and respected in this conversation'}.`;
+        const coreNeedB = `${bName} needs ${currentState.partnerB.need.trim() ? currentState.partnerB.need.trim().replace(/\.$/, '') : 'to feel heard and respected in this conversation'}.`;
+
+        const highIntensity = (currentState.partnerA.intensity >= 8) || (currentState.partnerB.intensity >= 8);
+
+        return {
+          safetyTriggered: false,
+          partnerAQuotes: aResults,
+          partnerBQuotes: bResults,
+          sharedSummary: {
+            overlap: overlapText,
+            coreNeedA,
+            coreNeedB,
+            horsemenCountsA: countHorsemen(aResults),
+            horsemenCountsB: countHorsemen(bResults),
+            structuredConversation: [
+              `${aName} takes 2 minutes to summarize ${bName}'s view without adding a rebuttal. ${bName} confirms: "Yes, that's what I meant" (or gently clarifies).`,
+              `Swap roles. ${bName} takes 2 minutes to summarize ${aName}'s view. ${aName} confirms or clarifies.`,
+              `Pick one small next step below to try together over the next 48 hours.`
+            ],
+            nextSteps: {
+              partnerA: `${aName}: Pause for one breath before responding and start with an "I feel..." statement.`,
+              partnerB: `${bName}: Acknowledge one feeling ${aName} shared before explaining your own perspective.`,
+              shared: `Together: Set a calm 15-minute check-in on "${currentState.topic.trim() || 'this issue'}" when neither of you is rushed.`
+            },
+            takeABreak: highIntensity
+          },
+          unclearNote: (!aFeel.length || !bFeel.length)
+            ? 'One or both partners left feeling words brief—before continuing, ask each other: "What was the hardest moment of this for you?"'
+            : ''
+        };
+      }
+
+      async function callLiveAIModel(currentState) {
+        const { systemPrompt, userPrompt } = buildAIPrompt(currentState);
+        const key = currentState.apiKey.trim();
+        const model = currentState.modelName.trim() || 'gemini-2.5-flash';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+
+        const schemaInstruction = `\n\nRespond ONLY with valid JSON matching this exact structure (no markdown fences):
+{
+  "safetyTriggered": false,
+  "unclearNote": "",
+  "partnerAQuotes": [
+    {
+      "quote": "exact quote",
+      "speakerLabel": "Name said",
+      "horsemen": [{"name": "Criticism|Contempt|Defensiveness|Stonewalling", "confidence": "low|medium|high", "reason": "tied to exact words"}],
+      "floodingNote": "Anyone slips into these when flooded.",
+      "seen": {"S": "...", "E_empathize": "...", "E_express": "...", "N": "..."}
+    }
+  ],
+  "partnerBQuotes": [],
+  "sharedSummary": {
+    "overlap": "...",
+    "coreNeedA": "...",
+    "coreNeedB": "...",
+    "horsemenCountsA": {"Criticism": 0, "Contempt": 0, "Defensiveness": 0, "Stonewalling": 0},
+    "horsemenCountsB": {"Criticism": 0, "Contempt": 0, "Defensiveness": 0, "Stonewalling": 0},
+    "structuredConversation": ["Step 1...", "Step 2...", "Step 3..."],
+    "nextSteps": {"partnerA": "...", "partnerB": "...", "shared": "..."},
+    "takeABreak": false
+  }
+}`;
+
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt + schemaInstruction }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.3,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+
+        if (!resp.ok) {
+          throw new Error(`API returned ${resp.status}`);
+        }
+        const data = await resp.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty response from AI model');
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        return JSON.parse(cleaned);
+      }
+
+      async function startAnalysis() {
+        if (!state.safetyChecked) {
+          showToast('Please check the safety notice box first.');
+          return;
+        }
+        if (checkSafetyRisk()) {
+          state.screen = 'safetyStop';
+          state.analysis = null;
+          persistState();
+          render();
+          return;
+        }
+
+        state.screen = 'analyzing';
+        state.analysisError = null;
+        render();
+
+        if (state.apiKey && state.apiKey.trim().length > 0) {
+          try {
+            const aiResult = await callLiveAIModel(state);
+            if (aiResult.safetyTriggered) {
+              state.screen = 'safetyStop';
+              state.analysis = null;
+              persistState();
+              render();
+              return;
+            }
+            state.analysis = aiResult;
+            state.analysisSource = 'ai';
+            state.screen = 'results';
+            persistState();
+            render();
+            return;
+          } catch (err) {
+            state.analysisError = `Live AI call could not complete (${err.message}). Used built-in pattern analyzer instead.`;
+          }
+        }
+
+        setTimeout(() => {
+          state.analysis = runLocalAnalysis(state);
+          state.analysisSource = 'local';
+          state.screen = 'results';
+          persistState();
+          render();
+        }, 650);
+      }
+
+      function loadSampleConflict() {
+        state.partnerAName = 'Jordan';
+        state.partnerBName = 'Taylor';
+        state.topic = 'Splitting weeknight chores and feeling disconnected';
+        state.partnerA = {
+          happened: 'I came home after a 10-hour shift and the kitchen was still full of dishes. When I brought it up, Taylor shut down and walked out of the room.',
+          feelingsText: 'Like I am carrying everything alone',
+          feelingChips: ['Exhausted', 'Overwhelmed', 'Unheard'],
+          need: 'For us to divide weeknight cleanup fairly and talk about it without walking away.',
+          quotes: [
+            { speaker: 'me', text: 'You never notice how much I do around here until I am completely burned out.' },
+            { speaker: 'partner', text: 'I am done talking about this, nothing I do is ever enough for you anyway.' }
+          ],
+          intensity: 8
+        };
+        state.partnerB = {
+          happened: 'I had a rough day too and barely sat down for ten minutes when Jordan started criticizing me at the door. I felt attacked and froze.',
+          feelingsText: 'Like I cannot do anything right',
+          feelingChips: ['Overwhelmed', 'Defensive', 'Dismissed'],
+          need: 'A moment to decompress after work and a gentler start when something is bothering Jordan.',
+          quotes: [
+            { speaker: 'me', text: 'Yes, but you also left your bags in the hallway all week and I did not yell at you.' },
+            { speaker: 'partner', text: 'You always turn this into a scorecard.' }
+          ],
+          intensity: 7
+        };
+        state.safetyChecked = true;
+        persistState();
+        showToast('Sample conflict loaded for Jordan & Taylor.');
+        render();
+      }
+
+      function getIntensityLabel(n) {
+        if (n === null || n === undefined) return 'Optional';
+        if (n <= 3) return `${n}/10 · Calm`;
+        if (n <= 6) return `${n}/10 · Tense`;
+        if (n === 7) return `${n}/10 · Heated`;
+        return `${n}/10 · Flooded (20-min break recommended)`;
+      }
+
+      function renderProgress() {
+        const steps = [
+          { id: 'setup', num: 1, label: 'Setup' },
+          { id: 'partnerA', num: 2, label: state.partnerAName.trim() || 'Partner A' },
+          { id: 'partnerB', num: 3, label: state.partnerBName.trim() || 'Partner B' },
+          { id: 'results', num: 4, label: 'Analysis' }
+        ];
+        const order = { setup: 1, partnerA: 2, handoff: 2.5, partnerB: 3, reveal: 3.5, analyzing: 4, results: 4, safetyStop: 4 };
+        const currentPos = order[state.screen] || 1;
+        const container = document.getElementById('progress-steps');
+        if (!container) return;
+
+        container.innerHTML = steps.map((s, idx) => {
+          const isDone = currentPos > s.num;
+          const isCurrent = Math.floor(currentPos) === s.num || (currentPos === 2.5 && s.num === 2) || (currentPos === 3.5 && s.num === 3);
+          const pillStyle = isCurrent
+            ? 'background-color: var(--brand-soft); color: var(--brand-text); border-color: var(--brand-border);'
+            : isDone
+            ? 'background-color: transparent; color: var(--brand-text); border-color: transparent;'
+            : 'background-color: transparent; color: var(--text-muted); border-color: transparent;';
+
+          return `
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border shrink-0 transition-colors" style="${pillStyle}">
+              <span class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-semibold" style="${
+                isDone || isCurrent
+                  ? 'background-color: var(--brand); color: #FFFFFF;'
+                  : 'background-color: var(--border-hairline); color: var(--text-muted);'
+              }">${isDone ? '✓' : s.num}</span>
+              <span>${escapeHtml(s.label)}</span>
+            </div>
+            ${idx < steps.length - 1 ? '<span class="h-px w-4 sm:w-6 shrink-0" style="background-color: var(--border-strong);"></span>' : ''}
+          `;
+        }).join('');
+      }
+
+      function renderSetup() {
+        return `
+          <div class="max-w-3xl mx-auto space-y-8 animate-fade-up">
+            <!-- Hero Intro -->
+            <div class="cg-hero text-center space-y-3 pt-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium" style="background-color: var(--brand-soft); color: var(--brand-text); border: 1px solid var(--brand-border);">
+                <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                <span>Neutral · Private · Balanced</span>
+              </div>
+              <h2 class="cg-hero-title text-4xl sm:text-5xl leading-[1.1] tracking-tight" style="color: var(--text-primary);">
+                Find your way back to <span class="italic" style="color: var(--brand);">common ground</span>
+              </h2>
+              <p class="text-sm sm:text-base max-w-xl mx-auto leading-relaxed" style="color: var(--text-secondary);">
+                Share your side privately. Common Ground spots Gottman communication patterns in exact quotes, offers antidotes, and rewrites statements using the SEEN steps—never taking a side.
+              </p>
+            </div>
+
+            <!-- Main Setup Card -->
+            <div class="surface-card p-6 sm:p-9 space-y-7">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <label for="input-a-name" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Partner A first name</label>
+                  <input id="input-a-name" type="text" value="${escapeHtml(state.partnerAName)}" placeholder="e.g., Jordan" class="w-full px-4 py-3 text-sm rounded-xl field-input" />
+                </div>
+                <div class="space-y-2">
+                  <label for="input-b-name" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Partner B first name</label>
+                  <input id="input-b-name" type="text" value="${escapeHtml(state.partnerBName)}" placeholder="e.g., Taylor" class="w-full px-4 py-3 text-sm rounded-xl field-input" />
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label for="input-topic" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">One-line topic of the conflict</label>
+                <input id="input-topic" type="text" value="${escapeHtml(state.topic)}" placeholder="e.g., Splitting weeknight chores or feeling heard after work" class="w-full px-4 py-3 text-sm rounded-xl field-input" />
+              </div>
+
+              <!-- Privacy Toggles -->
+              <div class="space-y-3 pt-1">
+                <label class="flex items-center justify-between gap-4 p-4 rounded-xl cursor-pointer surface-subtle">
+                  <div class="space-y-0.5">
+                    <div class="text-sm font-medium" style="color: var(--text-primary);">Keep entries private until both submit</div>
+                    <div class="text-xs leading-relaxed" style="color: var(--text-secondary);">Neither partner sees the other's answers until both finish, with a reveal-together step.</div>
+                  </div>
+                  <div class="relative inline-flex items-center">
+                    <input id="toggle-private" type="checkbox" ${state.privateUntilBothSubmit ? 'checked' : ''} class="sr-only" />
+                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                  </div>
+                </label>
+
+                <label class="flex items-center justify-between gap-4 p-4 rounded-xl cursor-pointer surface-subtle">
+                  <div class="space-y-0.5">
+                    <div class="text-sm font-medium" style="color: var(--text-primary);">Save progress locally in this browser</div>
+                    <div class="text-xs leading-relaxed" style="color: var(--text-secondary);">Off by default. When off, everything stays in memory only and clears when you close the tab.</div>
+                  </div>
+                  <div class="relative inline-flex items-center">
+                    <input id="toggle-local-save" type="checkbox" ${state.saveLocally ? 'checked' : ''} class="sr-only" />
+                    <div class="switch-track"><div class="switch-thumb"></div></div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Safety Notice -->
+              <div class="p-4 sm:p-5 rounded-xl border" style="background-color: var(--warn-bg); border-color: var(--warn-border);">
+                <label class="flex items-start gap-3.5 cursor-pointer">
+                  <input id="toggle-safety-setup" type="checkbox" ${state.safetyChecked ? 'checked' : ''} class="mt-0.5 h-4 w-4 rounded accent-[#2D5A4C]" />
+                  <span class="text-xs sm:text-sm leading-relaxed" style="color: var(--warn-text);">
+                    <strong class="font-semibold">Safety notice:</strong> This tool is for ordinary relationship conflict. It is not therapy and not for emergencies.
+                  </span>
+                </label>
+              </div>
+
+              <!-- Primary Actions -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-hairline);">
+                <button type="button" id="btn-load-sample" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium btn-secondary">
+                  <i data-lucide="flask-conical" class="w-4 h-4 opacity-70"></i>
+                  Load Sample Conflict
+                </button>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  ${state.partnerA.happened || state.partnerB.happened ? `
+                    <button type="button" id="btn-jump-reveal" class="px-4 py-2.5 rounded-xl text-sm font-medium btn-secondary">
+                      Go to Reveal / Analyze
+                    </button>
+                  ` : ''}
+                  <button type="button" id="btn-start-a" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-medium btn-primary">
+                    <span>Start with ${escapeHtml(state.partnerAName.trim() || 'Partner A')}</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-Device Encrypted Share Card -->
+            <div class="surface-card p-6 sm:p-7 space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--brand-soft); color: var(--brand-text);">
+                  <i data-lucide="lock" class="w-4 h-4"></i>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-sm font-semibold" style="color: var(--text-primary);">Using two separate devices?</h3>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    If your partner already encrypted and texted their Share Code (<code class="font-mono-code text-[11px] px-1.5 py-0.5 rounded" style="background-color: var(--bg-subtle);">CG1:...</code>), paste it below. Their entry stays locked with AES-GCM encryption until you both finish.
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="input-import-code" type="text" value="${escapeHtml(state.encryptedPartnerACode)}" placeholder="Paste encrypted CG1:... share code" class="flex-1 px-3.5 py-2.5 text-xs font-mono-code rounded-xl field-input" />
+                <button type="button" id="btn-import-code" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium btn-secondary shrink-0">
+                  <span>Load Code &amp; Answer as Partner B</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPartnerForm(which) {
+        const isA = which === 'A';
+        const data = isA ? state.partnerA : state.partnerB;
+        const selfName = (isA ? state.partnerAName : state.partnerBName).trim() || (isA ? 'Partner A' : 'Partner B');
+        const otherName = (isA ? state.partnerBName : state.partnerAName).trim() || (isA ? 'Partner B' : 'Partner A');
+
+        const quotesHtml = data.quotes.map((q, idx) => `
+          <div class="p-4 rounded-xl surface-subtle space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="inline-flex rounded-lg p-0.5 text-xs border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                <button type="button" data-quote-speaker="me" data-quote-idx="${idx}" class="px-3 py-1.5 rounded-md font-medium transition-all" style="${
+                  q.speaker === 'me'
+                    ? 'background-color: var(--brand); color: #FFFFFF;'
+                    : 'color: var(--text-secondary);'
+                }">
+                  What I said
+                </button>
+                <button type="button" data-quote-speaker="partner" data-quote-idx="${idx}" class="px-3 py-1.5 rounded-md font-medium transition-all" style="${
+                  q.speaker === 'partner'
+                    ? 'background-color: var(--accent); color: #FFFFFF;'
+                    : 'color: var(--text-secondary);'
+                }">
+                  What ${escapeHtml(otherName)} said
+                </button>
+              </div>
+              ${data.quotes.length > 1 ? `
+                <button type="button" data-remove-quote="${idx}" class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-lg btn-ghost" aria-label="Remove quote">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  <span>Remove</span>
+                </button>
+              ` : ''}
+            </div>
+            <input type="text" data-quote-text="${idx}" value="${escapeHtml(q.text)}" placeholder="Type or paste exact words said..." class="w-full px-3.5 py-2.5 text-sm rounded-xl field-input" style="background-color: var(--bg-surface);" />
+          </div>
+        `).join('');
+
+        const chipsHtml = FEELING_WORDS.map(word => {
+          const selected = data.feelingChips.includes(word);
+          return `<button type="button" data-feeling-chip="${escapeHtml(word)}" class="px-3.5 py-1.5 rounded-full text-xs font-medium chip-btn ${selected ? 'selected' : ''}">${escapeHtml(word)}</button>`;
+        }).join('');
+
+        const intensityButtons = [1,2,3,4,5,6,7,8,9,10].map(n => {
+          const active = data.intensity === n;
+          let activeBg = 'var(--brand)';
+          if (n >= 8) activeBg = '#C2410C';
+          else if (n >= 6) activeBg = '#B85D3B';
+          return `<button type="button" data-intensity="${n}" class="h-10 rounded-xl text-xs font-semibold border transition-all ${active ? 'scale-[1.03]' : ''}" style="${
+            active
+              ? `background-color: ${activeBg}; color: #FFFFFF; border-color: transparent; box-shadow: 0 4px 12px -3px rgba(0,0,0,0.2);`
+              : 'background-color: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-hairline);'
+          }">${n}</button>`;
+        }).join('');
+
+        return `
+          <div class="max-w-3xl mx-auto space-y-6 animate-fade-up">
+            ${state.privateUntilBothSubmit ? `
+              <div class="cg-privacy-banner px-4 py-3.5 rounded-xl flex items-center gap-3 text-xs sm:text-sm" style="background-color: var(--brand-soft); border: 1px solid var(--brand-border); color: var(--brand-text);">
+                <i data-lucide="eye-off" class="w-4 h-4 shrink-0"></i>
+                <span><strong>Private turn for ${escapeHtml(selfName)}:</strong> ${escapeHtml(otherName)} cannot see these entries until you both submit.</span>
+              </div>
+            ` : ''}
+
+            <div class="surface-card p-6 sm:p-9 space-y-8">
+              <div class="flex items-start justify-between gap-4 pb-5 border-b" style="border-color: var(--border-hairline);">
+                <div class="space-y-1.5">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full" style="${
+                    isA
+                      ? 'background-color: var(--brand-soft); color: var(--brand-text);'
+                      : 'background-color: var(--accent-soft); color: var(--accent-text);'
+                  }">${isA ? 'Partner A' : 'Partner B'}</span>
+                  <h2 class="font-display text-3xl sm:text-4xl" style="color: var(--text-primary);">${escapeHtml(selfName)}'s perspective</h2>
+                  ${state.topic.trim() ? `<p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Topic: ${escapeHtml(state.topic)}</p>` : ''}
+                </div>
+                <button type="button" id="btn-back-setup" class="text-xs font-medium px-3 py-1.5 rounded-lg btn-ghost shrink-0">Edit Setup</button>
+              </div>
+
+              <div class="space-y-2">
+                <label for="field-happened" class="block text-sm font-semibold" style="color: var(--text-primary);">a. What happened, from my point of view</label>
+                <p class="text-xs" style="color: var(--text-muted);">Describe the moment as you experienced it—no need to be polished.</p>
+                <textarea id="field-happened" rows="4" placeholder="Write what happened from your side..." class="w-full px-4 py-3 text-sm leading-relaxed rounded-xl field-input">${escapeHtml(data.happened)}</textarea>
+              </div>
+
+              <div class="space-y-3">
+                <label for="field-feelings" class="block text-sm font-semibold" style="color: var(--text-primary);">b. What I feel</label>
+                <div class="flex flex-wrap gap-2" aria-label="Feeling word picker">
+                  ${chipsHtml}
+                </div>
+                <textarea id="field-feelings" rows="2" placeholder="Add any other feelings in your own words..." class="w-full px-4 py-3 text-sm leading-relaxed rounded-xl field-input">${escapeHtml(data.feelingsText)}</textarea>
+              </div>
+
+              <div class="space-y-2">
+                <label for="field-need" class="block text-sm font-semibold" style="color: var(--text-primary);">c. What I need or want</label>
+                <textarea id="field-need" rows="2" placeholder="What would help you feel heard, safe, or supported here?" class="w-full px-4 py-3 text-sm leading-relaxed rounded-xl field-input">${escapeHtml(data.need)}</textarea>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <label class="block text-sm font-semibold" style="color: var(--text-primary);">d. Exact words said</label>
+                    <p class="text-xs" style="color: var(--text-muted);">Enter verbatim quotes—one per row—and tag who said each line.</p>
+                  </div>
+                  <button type="button" id="btn-add-quote" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl btn-secondary">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    Add quote
+                  </button>
+                </div>
+                <div class="space-y-3">
+                  ${quotesHtml}
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="block text-sm font-semibold" style="color: var(--text-primary);">e. Optional: How intense is this right now?</label>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-medium" style="color: var(--text-secondary);">${escapeHtml(getIntensityLabel(data.intensity))}</span>
+                    ${data.intensity !== null ? `<button type="button" id="btn-clear-intensity" class="text-xs underline" style="color: var(--text-muted);">Clear</button>` : ''}
+                  </div>
+                </div>
+                <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                  ${intensityButtons}
+                </div>
+                <p class="text-xs" style="color: var(--text-muted);">1 = calm, 10 = very overwhelmed. If either partner is at 8 or higher, we'll suggest a 20-minute break first.</p>
+              </div>
+
+              <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-5 border-t" style="border-color: var(--border-hairline);">
+                <button type="button" id="btn-form-back" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium btn-secondary">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  Back
+                </button>
+                <button type="button" id="btn-form-next" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-medium btn-primary">
+                  <span>${isA ? `Save &amp; Pass to ${escapeHtml(otherName)}` : 'Submit &amp; Continue'}</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHandoff() {
+        const aName = state.partnerAName.trim() || 'Partner A';
+        const bName = state.partnerBName.trim() || 'Partner B';
+        return `
+          <div class="max-w-xl mx-auto space-y-6 animate-fade-up">
+            <div class="surface-card p-8 sm:p-10 text-center space-y-6">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto" style="background-color: var(--brand-soft); color: var(--brand-text);">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+              </div>
+              <div class="space-y-2">
+                <h2 class="font-display text-3xl sm:text-4xl" style="color: var(--text-primary);">${escapeHtml(aName)}'s view is sealed</h2>
+                <p class="text-sm leading-relaxed max-w-md mx-auto" style="color: var(--text-secondary);">
+                  ${state.privateUntilBothSubmit
+                    ? `${escapeHtml(aName)}'s entries are tucked away. Hand this device to ${escapeHtml(bName)}, or encrypt your entry below to send to their phone.`
+                    : `Hand the device to ${escapeHtml(bName)} so they can add their perspective.`}
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                <button type="button" id="btn-edit-a" class="px-5 py-2.5 rounded-xl text-sm font-medium btn-secondary">
+                  Edit ${escapeHtml(aName)}'s View
+                </button>
+                <button type="button" id="btn-start-b" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-medium btn-primary">
+                  <span>Start ${escapeHtml(bName)}'s Turn</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="surface-card p-6 sm:p-7 space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent-text);">
+                  <i data-lucide="key-round" class="w-4 h-4"></i>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-sm font-semibold" style="color: var(--text-primary);">Send an encrypted Share Code to ${escapeHtml(bName)}'s device</h3>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Encrypted locally in your browser with AES-GCM. Keep your passphrase private until ${escapeHtml(bName)} submits their side.</p>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="input-share-passphrase" type="password" value="${escapeHtml(state.sharePassphrase)}" placeholder="Create a temporary passphrase..." class="flex-1 px-4 py-2.5 text-sm rounded-xl field-input" />
+                <button type="button" id="btn-encrypt-share" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-primary shrink-0">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  Encrypt &amp; Copy Code
+                </button>
+              </div>
+              ${state.generatedShareCode ? `
+                <div class="space-y-2 pt-1">
+                  <textarea id="output-share-code" rows="3" readonly class="w-full px-3.5 py-2.5 text-[11px] font-mono-code rounded-xl border" style="background-color: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-text);">${escapeHtml(state.generatedShareCode)}</textarea>
+                  <p class="text-xs flex items-center gap-1.5" style="color: var(--brand-text);">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    <span>Locked code ready. Text this to ${escapeHtml(bName)}, then share your passphrase once they finish.</span>
+                  </p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderReveal() {
+        const aName = state.partnerAName.trim() || 'Partner A';
+        const bName = state.partnerBName.trim() || 'Partner B';
+        const needsDecrypt = state.twoDeviceMode && state.encryptedPartnerACode.trim().length > 0;
+        return `
+          <div class="max-w-xl mx-auto animate-fade-up">
+            <div class="surface-card p-8 sm:p-10 space-y-6">
+              <div class="text-center space-y-2.5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium" style="background-color: var(--brand-soft); color: var(--brand-text);">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  <span>Both perspectives ready</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl" style="color: var(--text-primary);">Ready to look at this together?</h2>
+                <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  ${needsDecrypt
+                    ? `Enter the passphrase ${escapeHtml(aName)} created to unlock their sealed entry and analyze both sides together.`
+                    : `Both ${escapeHtml(aName)} and ${escapeHtml(bName)} have shared their side. Confirm the safety notice below to begin.`}
+                </p>
+              </div>
+
+              ${needsDecrypt ? `
+                <div class="p-4 sm:p-5 rounded-xl space-y-2.5" style="background-color: var(--brand-soft); border: 1px solid var(--brand-border);">
+                  <label for="input-decrypt-passphrase" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-text);">Partner A's Unlock Passphrase</label>
+                  <input id="input-decrypt-passphrase" type="password" value="${escapeHtml(state.sharePassphrase)}" placeholder="Enter passphrase to decrypt Partner A's entry..." class="w-full px-4 py-2.5 text-sm rounded-xl field-input" style="background-color: var(--bg-surface);" />
+                  ${state.decryptError ? `<p class="text-xs font-medium" style="color: var(--danger-text);">${escapeHtml(state.decryptError)}</p>` : ''}
+                </div>
+              ` : ''}
+
+              <div class="p-4 sm:p-5 rounded-xl border" style="background-color: var(--warn-bg); border-color: var(--warn-border);">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="toggle-safety-reveal" type="checkbox" ${state.safetyChecked ? 'checked' : ''} class="mt-0.5 h-4 w-4 rounded accent-[#2D5A4C]" />
+                  <span class="text-xs sm:text-sm leading-relaxed" style="color: var(--warn-text);">
+                    This tool is for ordinary relationship conflict. It is not therapy and not for emergencies.
+                  </span>
+                </label>
+              </div>
+
+              <div class="flex flex-col sm:flex-row justify-center gap-3 pt-1">
+                <button type="button" id="btn-back-b" class="px-5 py-2.5 rounded-xl text-sm font-medium btn-secondary">
+                  &larr; Edit ${escapeHtml(bName)}'s View
+                </button>
+                <button type="button" id="btn-run-analysis" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-medium btn-primary" ${!state.safetyChecked ? 'disabled' : ''}>
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>${needsDecrypt ? 'Unlock &amp; Analyze Together' : 'Reveal &amp; Analyze Together'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAnalyzing() {
+        return `
+          <div class="max-w-xl mx-auto animate-fade-up">
+            <div class="surface-card p-8 sm:p-10 space-y-6">
+              <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto" style="background-color: var(--brand-soft); color: var(--brand-text);">
+                  <i data-lucide="sparkles" class="w-5 h-5 animate-pulse"></i>
+                </div>
+                <h2 class="font-display text-3xl" style="color: var(--text-primary);">Listening to both sides...</h2>
+                <p class="text-sm" style="color: var(--text-secondary);">Checking quotes for communication patterns, antidotes, and SEEN rewrites with equal warmth.</p>
+              </div>
+              <div class="space-y-3 pt-2">
+                <div class="h-4 w-2/3 skeleton"></div>
+                <div class="h-16 w-full skeleton"></div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="h-24 skeleton"></div>
+                  <div class="h-24 skeleton"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSafetyStop() {
+        return `
+          <div class="max-w-2xl mx-auto animate-fade-up">
+            <div class="surface-card p-7 sm:p-9 space-y-6" style="border-color: var(--danger-border);">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background-color: var(--danger-bg); color: var(--danger-text);">
+                  <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-2">
+                  <h2 class="font-display text-3xl" style="color: var(--text-primary);">We've paused this exercise for safety</h2>
+                  <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                    Couples communication exercises can be unsafe where there is violence, threats, coercion, fear of a partner, or self-harm. Private entries have not been revealed or analyzed.
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-xl surface-subtle space-y-3.5 text-sm">
+                <p class="font-semibold" style="color: var(--text-primary);">Free, confidential support is available right now:</p>
+                <ul class="space-y-2.5" style="color: var(--text-primary);">
+                  <li class="flex items-start gap-2.5"><i data-lucide="phone-call" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--danger-text);"></i><span><strong>Immediate danger:</strong> Call <strong>911</strong> (US) or your local emergency number.</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="heart-handshake" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--brand);"></i><span><strong>National Domestic Violence Hotline:</strong> Call <strong>1-800-799-7233</strong> or text <strong>START</strong> to <strong>88788</strong>.</span></li>
+                  <li class="flex items-start gap-2.5"><i data-lucide="life-buoy" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--brand);"></i><span><strong>988 Suicide &amp; Crisis Lifeline:</strong> Call or text <strong>988</strong> (24/7).</span></li>
+                </ul>
+                <p class="text-xs pt-1" style="color: var(--text-secondary);">We gently encourage talking with a licensed professional or trained advocate rather than using a couples self-help tool right now.</p>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="button" id="btn-safety-delete" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-rose-600 text-white hover:bg-rose-700 transition-colors">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  Delete Everything &amp; Clear Screen
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderQuoteCard(qItem) {
+        const horsemenList = qItem.horsemen || [];
+        const horsemenHtml = horsemenList.length === 0
+          ? `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium" style="background-color: var(--brand-soft); color: var(--brand-text); border: 1px solid var(--brand-border);"><i data-lucide="check" class="w-3.5 h-3.5"></i> None spotted</div>`
+          : horsemenList.map(h => {
+              const def = HORSEMEN_DEFS[h.name] || { name: h.name, def: '', antidoteTitle: '', antidote: '' };
+              return `
+                <div class="p-4 rounded-xl border space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-strong);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-text);">${escapeHtml(def.name)}</span>
+                    <span class="text-[11px] font-medium uppercase tracking-wider" style="color: var(--text-muted);">Confidence: ${escapeHtml(h.confidence || 'medium')}</span>
+                  </div>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(def.def)}</p>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-primary);"><strong>In these words:</strong> ${escapeHtml(h.reason)}</p>
+                  <div class="pt-2 border-t text-xs leading-relaxed" style="border-color: var(--border-hairline); color: var(--brand-text);">
+                    <strong>Antidote — ${escapeHtml(def.antidoteTitle)}:</strong> ${escapeHtml(def.antidote)}
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        return `
+          <div class="p-5 rounded-2xl surface-subtle space-y-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${escapeHtml(qItem.speakerLabel)}</div>
+              <blockquote class="text-sm font-medium leading-relaxed p-3.5 rounded-xl border-l-2" style="background-color: var(--bg-surface); border-color: var(--brand); color: var(--text-primary);">"${escapeHtml(qItem.quote)}"</blockquote>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Four Horsemen Check &amp; Antidotes</div>
+              ${horsemenHtml}
+              <p class="text-[11px] italic" style="color: var(--text-muted);">${escapeHtml(qItem.floodingNote || 'Anyone slips into these patterns when emotionally flooded.')}</p>
+            </div>
+
+            <div class="p-4 rounded-xl border space-y-2.5" style="background-color: var(--bg-surface); border-color: var(--brand-border);">
+              <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-text);">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Healthy Rewrite (SEEN Steps)</span>
+              </div>
+              <dl class="space-y-2 text-xs sm:text-[13px] leading-relaxed" style="color: var(--text-primary);">
+                <div><dt class="inline font-semibold" style="color: var(--brand-text);">S · Summarize:</dt> <dd class="inline">${escapeHtml(qItem.seen?.S)}</dd></div>
+                <div><dt class="inline font-semibold" style="color: var(--brand-text);">E · Empathize:</dt> <dd class="inline">${escapeHtml(qItem.seen?.E_empathize)}</dd></div>
+                <div><dt class="inline font-semibold" style="color: var(--brand-text);">E · Express:</dt> <dd class="inline">${escapeHtml(qItem.seen?.E_express)}</dd></div>
+                <div><dt class="inline font-semibold" style="color: var(--brand-text);">N · Name need:</dt> <dd class="inline">${escapeHtml(qItem.seen?.N)}</dd></div>
+              </dl>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderResults() {
+        const aName = state.partnerAName.trim() || 'Partner A';
+        const bName = state.partnerBName.trim() || 'Partner B';
+        const res = state.analysis;
+        if (!res) return '';
+        const sum = res.sharedSummary || {};
+        const showBreak = sum.takeABreak || (state.partnerA.intensity >= 8) || (state.partnerB.intensity >= 8);
+
+        const formatCounts = (counts) => {
+          if (!counts) return 'None spotted';
+          const entries = Object.entries(counts).filter(([, v]) => v > 0);
+          return entries.length ? entries.map(([k, v]) => `${k}: ${v}`).join(' · ') : 'None spotted';
+        };
+
+        return `
+          <div class="space-y-7 animate-fade-up">
+            ${state.analysisError ? `
+              <div class="px-4 py-3.5 rounded-xl text-xs border" style="background-color: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text);">
+                ${escapeHtml(state.analysisError)}
+              </div>
+            ` : ''}
+
+            ${showBreak ? `
+              <div class="surface-card p-6 flex items-start gap-4" style="background-color: var(--brand-soft); border-color: var(--brand-border);">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--bg-surface); color: var(--brand-text);">
+                  <i data-lucide="coffee" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-sm font-semibold" style="color: var(--brand-text);">Take a 20-minute break first</h3>
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">
+                    One or both of you rated intensity at 8 or higher. When our nervous systems are flooded, listening gets much harder. Step away for at least 20 minutes to reset, and agree on a specific time to return together.
+                  </p>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Shared Summary -->
+            <div class="surface-card p-6 sm:p-9 space-y-7">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-5 border-b" style="border-color: var(--border-hairline);">
+                <div class="space-y-1">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background-color: var(--brand-soft); color: var(--brand-text);">Shared Summary</span>
+                  <h2 class="font-display text-3xl sm:text-4xl" style="color: var(--text-primary);">${escapeHtml(state.topic.trim() || 'Your Conflict Summary')}</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1.5 rounded-full surface-subtle" style="color: var(--text-secondary);">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                  ${state.analysisSource === 'ai' ? 'Analyzed via AI Model' : 'Built-in Pattern Analyzer'}
+                </span>
+              </div>
+
+              <div class="p-5 rounded-xl surface-subtle space-y-1.5">
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Where your feelings &amp; needs overlap</div>
+                <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-primary);">${escapeHtml(sum.overlap)}</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--brand-border);">
+                  <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-text);">${escapeHtml(aName)}'s core need</div>
+                  <p class="text-sm leading-relaxed" style="color: var(--text-primary);">${escapeHtml(sum.coreNeedA)}</p>
+                </div>
+                <div class="p-5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--accent-border);">
+                  <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-text);">${escapeHtml(bName)}'s core need</div>
+                  <p class="text-sm leading-relaxed" style="color: var(--text-primary);">${escapeHtml(sum.coreNeedB)}</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl surface-subtle">
+                  <div class="text-xs font-medium" style="color: var(--text-muted);">Patterns in ${escapeHtml(aName)}'s quotes (count only)</div>
+                  <div class="text-sm font-semibold mt-1" style="color: var(--text-primary);">${escapeHtml(formatCounts(sum.horsemenCountsA))}</div>
+                </div>
+                <div class="p-4 rounded-xl surface-subtle">
+                  <div class="text-xs font-medium" style="color: var(--text-muted);">Patterns in ${escapeHtml(bName)}'s quotes (count only)</div>
+                  <div class="text-sm font-semibold mt-1" style="color: var(--text-primary);">${escapeHtml(formatCounts(sum.horsemenCountsB))}</div>
+                </div>
+              </div>
+
+              ${res.unclearNote ? `
+                <div class="p-4 rounded-xl border text-xs sm:text-sm" style="background-color: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text);">
+                  <strong>Clarifying question:</strong> ${escapeHtml(res.unclearNote)}
+                </div>
+              ` : ''}
+
+              <div class="space-y-3">
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Suggested Structured Conversation</div>
+                <ol class="space-y-2.5 text-sm leading-relaxed" style="color: var(--text-primary);">
+                  ${(sum.structuredConversation || []).map((step, i) => `
+                    <li class="flex items-start gap-3">
+                      <span class="w-6 h-6 rounded-full text-xs font-semibold inline-flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--brand-soft); color: var(--brand-text);">${i + 1}</span>
+                      <span>${escapeHtml(step)}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+              </div>
+
+              <div class="space-y-3">
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Three Small Next Steps</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm leading-relaxed">
+                  <div class="p-4 rounded-xl surface-subtle" style="color: var(--text-primary);">${escapeHtml(sum.nextSteps?.partnerA)}</div>
+                  <div class="p-4 rounded-xl surface-subtle" style="color: var(--text-primary);">${escapeHtml(sum.nextSteps?.partnerB)}</div>
+                  <div class="p-4 rounded-xl border" style="background-color: var(--brand-soft); border-color: var(--brand-border); color: var(--text-primary);">${escapeHtml(sum.nextSteps?.shared)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equal Partner Quote Breakdowns -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="surface-card p-6 sm:p-7 space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b" style="border-color: var(--border-hairline);">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--brand);"></span>
+                  <h3 class="text-base font-semibold" style="color: var(--text-primary);">${escapeHtml(aName)}'s Quotes &amp; Rewrites</h3>
+                </div>
+                ${(res.partnerAQuotes && res.partnerAQuotes.length)
+                  ? res.partnerAQuotes.map(renderQuoteCard).join('')
+                  : '<p class="text-sm" style="color: var(--text-muted);">No verbatim quotes were entered.</p>'}
+              </div>
+
+              <div class="surface-card p-6 sm:p-7 space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b" style="border-color: var(--border-hairline);">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
+                  <h3 class="text-base font-semibold" style="color: var(--text-primary);">${escapeHtml(bName)}'s Quotes &amp; Rewrites</h3>
+                </div>
+                ${(res.partnerBQuotes && res.partnerBQuotes.length)
+                  ? res.partnerBQuotes.map(renderQuoteCard).join('')
+                  : '<p class="text-sm" style="color: var(--text-muted);">No verbatim quotes were entered.</p>'}
+              </div>
+            </div>
+
+            <!-- Optional Original Entries Toggle -->
+            <div class="surface-card p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold" style="color: var(--text-primary);">Original Submitted Views</span>
+                <button type="button" id="btn-toggle-originals" class="text-xs font-medium px-3.5 py-2 rounded-xl btn-secondary">
+                  ${state.showOriginalEntries ? 'Hide Original Views' : 'Show Side by Side'}
+                </button>
+              </div>
+              ${state.showOriginalEntries ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t text-xs sm:text-sm leading-relaxed" style="border-color: var(--border-hairline);">
+                  <div class="space-y-2 p-4 rounded-xl surface-subtle">
+                    <div class="font-semibold" style="color: var(--brand-text);">${escapeHtml(aName)}</div>
+                    <p><strong>What happened:</strong> ${escapeHtml(state.partnerA.happened || '—')}</p>
+                    <p><strong>Feelings:</strong> ${escapeHtml([...state.partnerA.feelingChips, state.partnerA.feelingsText].filter(Boolean).join(', ') || '—')}</p>
+                    <p><strong>Need:</strong> ${escapeHtml(state.partnerA.need || '—')}</p>
+                  </div>
+                  <div class="space-y-2 p-4 rounded-xl surface-subtle">
+                    <div class="font-semibold" style="color: var(--accent-text);">${escapeHtml(bName)}</div>
+                    <p><strong>What happened:</strong> ${escapeHtml(state.partnerB.happened || '—')}</p>
+                    <p><strong>Feelings:</strong> ${escapeHtml([...state.partnerB.feelingChips, state.partnerB.feelingsText].filter(Boolean).join(', ') || '—')}</p>
+                    <p><strong>Need:</strong> ${escapeHtml(state.partnerB.need || '—')}</p>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-wrap justify-between gap-3">
+              <button type="button" id="btn-start-over" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium btn-secondary">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Edit Entries
+              </button>
+              <button type="button" id="btn-reanalyze" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium btn-primary">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                Re-run Analysis
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function openModal(title, bodyHtml, footerHtml) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        document.getElementById('modal-footer').innerHTML = footerHtml;
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+      }
+
+      function openPromptModal() {
+        const { systemPrompt, userPrompt } = buildAIPrompt(state);
+        const fullText = `SYSTEM PROMPT:\n${systemPrompt}\n\nUSER PAYLOAD PREVIEW:\n${userPrompt}`;
+        openModal(
+          'Exact AI Prompt Used for Analysis',
+          `<p class="text-xs leading-relaxed" style="color: var(--text-secondary);">This is the exact prompt sent to the AI model when an API key is configured.</p>
+           <pre class="p-4 rounded-xl text-xs whitespace-pre-wrap font-mono-code leading-relaxed max-h-96 overflow-y-auto surface-subtle" style="color: var(--text-primary);">${escapeHtml(fullText)}</pre>`,
+          `<button type="button" id="btn-copy-prompt" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary">Copy Prompt</button>
+           <button type="button" id="btn-close-modal-footer" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary">Close</button>`
+        );
+
+        document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullText).then(() => showToast('Prompt copied!')).catch(() => fallbackCopy(fullText));
+          } else {
+            fallbackCopy(fullText);
+          }
+        });
+        document.getElementById('btn-close-modal-footer').addEventListener('click', closeModal);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Copied to clipboard!'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function openModelModal() {
+        openModal(
+          'AI Model Settings',
+          `<p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Common Ground runs out of the box using a built-in pattern analyzer. To call a live Gemini AI model directly from your browser, enter an API key below. It is held strictly in memory and never saved to disk.</p>
+           <div class="space-y-4">
+             <div class="space-y-1.5">
+               <label class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Gemini API Key (optional)</label>
+               <input id="modal-api-key" type="password" value="${escapeHtml(state.apiKey)}" placeholder="AIza..." class="w-full px-3.5 py-2.5 text-sm rounded-xl field-input" />
+             </div>
+             <div class="space-y-1.5">
+               <label class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Model</label>
+               <input id="modal-model-name" type="text" value="${escapeHtml(state.modelName)}" class="w-full px-3.5 py-2.5 text-sm rounded-xl field-input" />
+             </div>
+           </div>`,
+          `<button type="button" id="btn-save-model" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary">Save Settings</button>
+           <button type="button" id="btn-close-modal-footer" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary">Cancel</button>`
+        );
+
+        document.getElementById('btn-save-model').addEventListener('click', () => {
+          state.apiKey = document.getElementById('modal-api-key').value.trim();
+          state.modelName = document.getElementById('modal-model-name').value.trim() || 'gemini-2.5-flash';
+          closeModal();
+          showToast(state.apiKey ? 'Live AI model enabled (in memory only).' : 'Using built-in pattern analyzer.');
+        });
+        document.getElementById('btn-close-modal-footer').addEventListener('click', closeModal);
+      }
+
+      function openDeleteModal() {
+        openModal(
+          'Delete everything?',
+          `<p class="text-sm leading-relaxed" style="color: var(--text-secondary);">This will immediately clear both partners' names, entries, quotes, passphrases, analysis, and any locally saved browser data.</p>`,
+          `<button type="button" id="btn-confirm-delete" class="px-4 py-2 rounded-xl text-xs font-medium bg-rose-600 text-white hover:bg-rose-700">Yes, Delete Everything</button>
+           <button type="button" id="btn-close-modal-footer" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary">Cancel</button>`
+        );
+        document.getElementById('btn-confirm-delete').addEventListener('click', () => {
+          deleteEverything();
+          closeModal();
+        });
+        document.getElementById('btn-close-modal-footer').addEventListener('click', closeModal);
+      }
+
+      function deleteEverything() {
+        state = createInitialState();
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        updatePrivacyBadge();
+        showToast('Everything deleted.');
+        render();
+      }
+
+      function bindScreenEvents() {
+        if (state.screen === 'setup') {
+          const aIn = document.getElementById('input-a-name');
+          const bIn = document.getElementById('input-b-name');
+          const tIn = document.getElementById('input-topic');
+          aIn.addEventListener('input', e => { state.partnerAName = e.target.value; persistState(); });
+          bIn.addEventListener('input', e => { state.partnerBName = e.target.value; persistState(); });
+          tIn.addEventListener('input', e => { state.topic = e.target.value; persistState(); });
+
+          document.getElementById('toggle-private').addEventListener('change', e => {
+            state.privateUntilBothSubmit = e.target.checked;
+            persistState();
+          });
+          document.getElementById('toggle-local-save').addEventListener('change', e => {
+            state.saveLocally = e.target.checked;
+            persistState();
+          });
+          document.getElementById('toggle-safety-setup').addEventListener('change', e => {
+            state.safetyChecked = e.target.checked;
+            persistState();
+          });
+          document.getElementById('btn-load-sample').addEventListener('click', loadSampleConflict);
+          const jumpBtn = document.getElementById('btn-jump-reveal');
+          if (jumpBtn) {
+            jumpBtn.addEventListener('click', () => {
+              state.screen = 'reveal';
+              render();
+            });
+          }
+          document.getElementById('btn-start-a').addEventListener('click', () => {
+            state.twoDeviceMode = false;
+            state.screen = 'partnerA';
+            persistState();
+            render();
+          });
+          document.getElementById('input-import-code').addEventListener('input', e => {
+            state.encryptedPartnerACode = e.target.value;
+          });
+          document.getElementById('btn-import-code').addEventListener('click', () => {
+            const code = (document.getElementById('input-import-code').value || '').trim();
+            if (!code.startsWith('CG1:')) {
+              showToast('Please paste a valid CG1:... share code.');
+              return;
+            }
+            state.encryptedPartnerACode = code;
+            state.twoDeviceMode = true;
+            state.decryptError = '';
+            state.screen = 'partnerB';
+            render();
+          });
+        }
+
+        if (state.screen === 'partnerA' || state.screen === 'partnerB') {
+          const isA = state.screen === 'partnerA';
+          const target = isA ? state.partnerA : state.partnerB;
+
+          document.getElementById('btn-back-setup').addEventListener('click', () => {
+            state.screen = 'setup';
+            render();
+          });
+          document.getElementById('field-happened').addEventListener('input', e => {
+            target.happened = e.target.value;
+            persistState();
+          });
+          document.getElementById('field-feelings').addEventListener('input', e => {
+            target.feelingsText = e.target.value;
+            persistState();
+          });
+          document.getElementById('field-need').addEventListener('input', e => {
+            target.need = e.target.value;
+            persistState();
+          });
+
+          document.querySelectorAll('[data-feeling-chip]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const w = btn.getAttribute('data-feeling-chip');
+              const idx = target.feelingChips.indexOf(w);
+              if (idx >= 0) target.feelingChips.splice(idx, 1);
+              else target.feelingChips.push(w);
+              persistState();
+              render();
+            });
+          });
+
+          document.querySelectorAll('[data-quote-speaker]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-quote-idx'));
+              target.quotes[idx].speaker = btn.getAttribute('data-quote-speaker');
+              persistState();
+              render();
+            });
+          });
+
+          document.querySelectorAll('[data-quote-text]').forEach(inp => {
+            inp.addEventListener('input', e => {
+              const idx = Number(inp.getAttribute('data-quote-text'));
+              target.quotes[idx].text = e.target.value;
+              persistState();
+            });
+          });
+
+          document.querySelectorAll('[data-remove-quote]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-remove-quote'));
+              target.quotes.splice(idx, 1);
+              persistState();
+              render();
+            });
+          });
+
+          document.getElementById('btn-add-quote').addEventListener('click', () => {
+            target.quotes.push({ speaker: 'me', text: '' });
+            persistState();
+            render();
+          });
+
+          document.querySelectorAll('[data-intensity]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              target.intensity = Number(btn.getAttribute('data-intensity'));
+              persistState();
+              render();
+            });
+          });
+
+          const clearInt = document.getElementById('btn-clear-intensity');
+          if (clearInt) {
+            clearInt.addEventListener('click', () => {
+              target.intensity = null;
+              persistState();
+              render();
+            });
+          }
+
+          document.getElementById('btn-form-back').addEventListener('click', () => {
+            state.screen = isA ? 'setup' : (state.privateUntilBothSubmit ? 'handoff' : 'partnerA');
+            render();
+          });
+
+          document.getElementById('btn-form-next').addEventListener('click', () => {
+            if (checkSafetyRisk()) {
+              state.screen = 'safetyStop';
+              state.analysis = null;
+              persistState();
+              render();
+              return;
+            }
+            if (isA) {
+              state.screen = state.privateUntilBothSubmit ? 'handoff' : 'partnerB';
+            } else {
+              state.screen = 'reveal';
+            }
+            persistState();
+            render();
+          });
+        }
+
+        if (state.screen === 'handoff') {
+          document.getElementById('btn-edit-a').addEventListener('click', () => {
+            state.screen = 'partnerA';
+            render();
+          });
+          document.getElementById('btn-start-b').addEventListener('click', () => {
+            state.twoDeviceMode = false;
+            state.screen = 'partnerB';
+            render();
+          });
+          const passIn = document.getElementById('input-share-passphrase');
+          if (passIn) {
+            passIn.addEventListener('input', e => {
+              state.sharePassphrase = e.target.value;
+            });
+          }
+          const encBtn = document.getElementById('btn-encrypt-share');
+          if (encBtn) {
+            encBtn.addEventListener('click', async () => {
+              const pass = (state.sharePassphrase || '').trim();
+              if (pass.length < 4) {
+                showToast('Please enter a passphrase (at least 4 characters).');
+                return;
+              }
+              try {
+                const payload = {
+                  partnerAName: state.partnerAName,
+                  partnerBName: state.partnerBName,
+                  topic: state.topic,
+                  partnerA: state.partnerA
+                };
+                const code = await encryptSharePayload(payload, pass);
+                state.generatedShareCode = code;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(code).catch(() => fallbackCopy(code));
+                } else {
+                  fallbackCopy(code);
+                }
+                showToast('Encrypted Share Code copied!');
+                render();
+              } catch (err) {
+                showToast('Encryption failed: ' + err.message);
+              }
+            });
+          }
+        }
+
+        if (state.screen === 'reveal') {
+          const decIn = document.getElementById('input-decrypt-passphrase');
+          if (decIn) {
+            decIn.addEventListener('input', e => {
+              state.sharePassphrase = e.target.value;
+              state.decryptError = '';
+            });
+          }
+          document.getElementById('toggle-safety-reveal').addEventListener('change', e => {
+            state.safetyChecked = e.target.checked;
+            persistState();
+            render();
+          });
+          document.getElementById('btn-back-b').addEventListener('click', () => {
+            state.screen = 'partnerB';
+            render();
+          });
+          document.getElementById('btn-run-analysis').addEventListener('click', async () => {
+            if (state.twoDeviceMode && state.encryptedPartnerACode.trim().length > 0) {
+              const pass = (state.sharePassphrase || '').trim();
+              if (!pass) {
+                state.decryptError = 'Please enter the unlock passphrase.';
+                render();
+                return;
+              }
+              try {
+                const unlocked = await decryptSharePayload(state.encryptedPartnerACode, pass);
+                state.partnerAName = unlocked.partnerAName || state.partnerAName;
+                state.partnerBName = unlocked.partnerBName || state.partnerBName;
+                state.topic = unlocked.topic || state.topic;
+                state.partnerA = unlocked.partnerA || state.partnerA;
+                state.encryptedPartnerACode = '';
+                state.twoDeviceMode = false;
+                state.decryptError = '';
+              } catch (err) {
+                state.decryptError = 'Incorrect passphrase or corrupted code. Please check with your partner and try again.';
+                render();
+                return;
+              }
+            }
+            startAnalysis();
+          });
+        }
+
+        if (state.screen === 'safetyStop') {
+          document.getElementById('btn-safety-delete').addEventListener('click', deleteEverything);
+        }
+
+        if (state.screen === 'results') {
+          document.getElementById('btn-toggle-originals').addEventListener('click', () => {
+            state.showOriginalEntries = !state.showOriginalEntries;
+            render();
+          });
+          document.getElementById('btn-start-over').addEventListener('click', () => {
+            state.screen = 'setup';
+            render();
+          });
+          document.getElementById('btn-reanalyze').addEventListener('click', startAnalysis);
+        }
+      }
+
+      function render() {
+        renderProgress();
+        updatePrivacyBadge();
+        const root = document.getElementById('app-root');
+        if (!root) return;
+
+        if (state.screen === 'setup') root.innerHTML = renderSetup();
+        else if (state.screen === 'partnerA') root.innerHTML = renderPartnerForm('A');
+        else if (state.screen === 'handoff') root.innerHTML = renderHandoff();
+        else if (state.screen === 'partnerB') root.innerHTML = renderPartnerForm('B');
+        else if (state.screen === 'reveal') root.innerHTML = renderReveal();
+        else if (state.screen === 'analyzing') root.innerHTML = renderAnalyzing();
+        else if (state.screen === 'safetyStop') root.innerHTML = renderSafetyStop();
+        else if (state.screen === 'results') root.innerHTML = renderResults();
+
+        bindScreenEvents();
+        refreshIcons();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Global Bindings
+      document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('btn-view-prompt').addEventListener('click', openPromptModal);
+      document.getElementById('btn-ai-settings').addEventListener('click', openModelModal);
+      document.getElementById('btn-delete-all').addEventListener('click', openDeleteModal);
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>
