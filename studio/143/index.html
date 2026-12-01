@@ -1320,21 +1320,21 @@ ${formatQuotes(currentState.partnerB.quotes, bName, aName)}`;
           const isDone = currentPos > s.num;
           const isCurrent = Math.floor(currentPos) === s.num || (currentPos === 2.5 && s.num === 2) || (currentPos === 3.5 && s.num === 3);
           const pillStyle = isCurrent
-            ? 'background-color: var(--brand-soft); color: var(--brand-text); border-color: var(--brand-border);'
+            ? 'background-color: rgba(201, 162, 74, 0.18); color: #F5EFE3; border-color: rgba(201, 162, 74, 0.55);'
             : isDone
-            ? 'background-color: transparent; color: var(--brand-text); border-color: transparent;'
-            : 'background-color: transparent; color: var(--text-muted); border-color: transparent;';
+            ? 'background-color: transparent; color: #E0C070; border-color: transparent;'
+            : 'background-color: transparent; color: rgba(245, 239, 227, 0.62); border-color: transparent;';
 
           return `
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border shrink-0 transition-colors" style="${pillStyle}">
               <span class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-semibold" style="${
                 isDone || isCurrent
-                  ? 'background-color: var(--brand); color: #FFFFFF;'
-                  : 'background-color: var(--border-hairline); color: var(--text-muted);'
+                  ? 'background-color: #C9A24A; color: #070A16;'
+                  : 'background-color: rgba(245, 239, 227, 0.12); color: rgba(245, 239, 227, 0.75);'
               }">${isDone ? '✓' : s.num}</span>
               <span>${escapeHtml(s.label)}</span>
             </div>
-            ${idx < steps.length - 1 ? '<span class="h-px w-4 sm:w-6 shrink-0" style="background-color: var(--border-strong);"></span>' : ''}
+            ${idx < steps.length - 1 ? '<span class="h-px w-4 sm:w-6 shrink-0" style="background-color: rgba(245, 239, 227, 0.18);"></span>' : ''}
           `;
         }).join('');
       }

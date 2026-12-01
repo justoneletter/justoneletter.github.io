@@ -828,3 +828,11 @@ code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--
 /* States picker: hidden panels must stay hidden even with .stack/.card display rules */
 .state-panel[hidden], #state-picker[hidden], #state-empty[hidden] { display: none !important; }
 #state-picker { max-width: 34rem; }
+
+/* Contrast fixes (Nov 30): dark band behind the header over the dawn hero, legible hero badge */
+body:has(.hero-dawn) .site-header:not(.scrolled) { background: var(--navy); }
+.hero .pill-note { background: rgba(7, 10, 22, .45); border-color: rgba(245, 239, 227, .18); color: rgba(245, 239, 227, .86); }
+.hero .pill-note .badge-primary { background: rgba(201, 162, 74, .18); color: #E0C070; border-color: rgba(201, 162, 74, .45); }
+.hero .pill-note .badge-primary .dot { background: #E0C070; }
+/* Solid night pill on cream pages so the nav never reads gray */
+body:not(:has(.hero-dawn)) .header-inner::before { background: rgba(7, 10, 22, .9); border-color: rgba(201, 162, 74, .22); }
