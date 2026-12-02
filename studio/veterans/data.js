@@ -6,9 +6,9 @@
 /* ---------- Sources & effective dates ---------- */
 const SOURCES = {
   vaRates: {
-    title: "VA.gov — Current Veterans Disability Compensation Rates (2026 rates)",
+    title: "VA.gov — Current Veterans Disability Compensation Rates (2027 rates)",
     url: "https://www.va.gov/disability/compensation-rates/veteran-rates/",
-    effective: "December 1, 2025", pageUpdated: "November 2, 2026", reviewed: "2026-11-28"
+    effective: "December 1, 2026", pageUpdated: "December 2, 2026", reviewed: "2026-12-02"
   },
   cfr425: { title: "38 CFR § 4.25 — Combined ratings table", url: "https://www.ecfr.gov/current/title-38/chapter-I/part-4/subpart-A/section-4.25", reviewed: "2026-11-28" },
   cfr426: { title: "38 CFR § 4.26 — Bilateral factor", url: "https://www.ecfr.gov/current/title-38/chapter-I/part-4/subpart-A/section-4.26", effective: "amended 88 FR 22917, Apr. 14, 2023", reviewed: "2026-11-28" },
@@ -29,33 +29,33 @@ const SOURCES = {
   vfwClaims: { title: "VFW — VA Claims & Separation Benefits (National Veterans Service)", url: "https://www.vfw.org/assistance/va-claims-separation-benefits", reviewed: "2026-11-28" }
 };
 
-/* ---------- VA disability compensation, 2026 rates, effective Dec 1, 2025 ----------
+/* ---------- VA disability compensation, 2027 rates, effective Dec 1, 2026 ----------
  * Source: SOURCES.vaRates (va.gov/disability/compensation-rates/veteran-rates/).
  * Copied verbatim from the VA tables; do not edit without re-checking that page. */
-const VA_RATES_2026 = {
+const VA_RATES_2027 = {
   // 10% and 20%: no added amount for dependents (per VA note on the same page)
-  low: { 10: 180.42, 20: 356.66 },
+  low: { 10: 186.92, 20: 369.50 },
   // Rows keyed by dependent status; columns 30..100
   noChild: {
-    alone:        {30:552.47, 40:795.84, 50:1132.90, 60:1435.02, 70:1808.45, 80:2102.15, 90:2362.30, 100:3938.58},
-    spouse:       {30:617.47, 40:882.84, 50:1241.90, 60:1566.02, 70:1961.45, 80:2277.15, 90:2559.30, 100:4158.17},
-    spouse1p:     {30:669.47, 40:952.84, 50:1329.90, 60:1671.02, 70:2084.45, 80:2417.15, 90:2717.30, 100:4334.41},
-    spouse2p:     {30:721.47, 40:1022.84, 50:1417.90, 60:1776.02, 70:2207.45, 80:2557.15, 90:2875.30, 100:4510.65},
-    p1:           {30:604.47, 40:865.84, 50:1220.90, 60:1540.02, 70:1931.45, 80:2242.15, 90:2520.30, 100:4114.82},
-    p2:           {30:656.47, 40:935.84, 50:1308.90, 60:1645.02, 70:2054.45, 80:2382.15, 90:2678.30, 100:4291.06}
+    alone:        {30:572.36, 40:824.49, 50:1173.68, 60:1486.68, 70:1873.55, 80:2177.83, 90:2447.34, 100:4080.37},
+    spouse:       {30:640.36, 40:915.49, 50:1286.68, 60:1622.68, 70:2032.55, 80:2359.83, 90:2651.34, 100:4307.87},
+    spouse1p:     {30:694.36, 40:988.49, 50:1377.68, 60:1731.68, 70:2159.55, 80:2505.83, 90:2815.34, 100:4490.45},
+    spouse2p:     {30:748.36, 40:1061.49, 50:1468.68, 60:1840.68, 70:2286.55, 80:2651.83, 90:2979.34, 100:4673.03},
+    p1:           {30:626.36, 40:897.49, 50:1264.68, 60:1595.68, 70:2000.55, 80:2383.83, 90:2611.34, 100:4262.95},
+    p2:           {30:680.36, 40:970.49, 50:1355.68, 60:1704.68, 70:2127.55, 80:2469.83, 90:2775.34, 100:4445.53}
   },
   withChild: { // basic rate already includes 1 child
-    alone:        {30:596.47, 40:853.84, 50:1205.90, 60:1523.02, 70:1910.45, 80:2219.15, 90:2494.30, 100:4085.43},
-    spouse:       {30:666.47, 40:947.84, 50:1322.90, 60:1663.02, 70:2074.45, 80:2406.15, 90:2704.30, 100:4318.99},
-    spouse1p:     {30:718.47, 40:1017.84, 50:1410.90, 60:1768.02, 70:2197.45, 80:2546.15, 90:2862.30, 100:4495.23},
-    spouse2p:     {30:770.47, 40:1087.84, 50:1498.90, 60:1873.02, 70:2320.45, 80:2686.15, 90:3020.30, 100:4671.47},
-    p1:           {30:648.47, 40:923.84, 50:1293.90, 60:1628.02, 70:2033.45, 80:2359.15, 90:2652.30, 100:4261.67},
-    p2:           {30:700.47, 40:993.84, 50:1381.90, 60:1733.02, 70:2156.45, 80:2499.15, 90:2810.30, 100:4437.91}
+    alone:        {30:617.36, 40:884.49, 50:1249.68, 60:1577.68, 70:1979.55, 80:2298.83, 90:2583.34, 100:4232.51},
+    spouse:       {30:690.36, 40:981.49, 50:1370.68, 60:1722.68, 70:2148.55, 80:2492.83, 90:2801.34, 100:4474.47},
+    spouse1p:     {30:744.36, 40:1054.49, 50:1461.68, 60:1831.68, 70:2275.55, 80:2638.83, 90:2965.34, 100:4657.05},
+    spouse2p:     {30:798.36, 40:1127.49, 50:1552.68, 60:1940.68, 70:2402.55, 80:2784.83, 90:3129.34, 100:4839.63},
+    p1:           {30:671.36, 40:957.49, 50:1340.68, 60:1686.68, 70:2106.55, 80:2444.83, 90:2747.34, 100:4415.09},
+    p2:           {30:725.36, 40:1030.49, 50:1431.68, 60:1795.68, 70:2233.55, 80:2590.83, 90:2911.34, 100:4597.67}
   },
   added: {
-    childUnder18: {30:32.00, 40:43.00, 50:54.00, 60:65.00, 70:76.00, 80:87.00, 90:98.00, 100:109.11},
-    childSchool:  {30:105.00, 40:140.00, 50:176.00, 60:211.00, 70:246.00, 80:281.00, 90:317.00, 100:352.45},
-    spouseAA:     {30:61.00, 40:81.00, 50:101.00, 60:121.00, 70:141.00, 80:161.00, 90:181.00, 100:201.41}
+    childUnder18: {30:33.00, 40:45.00, 50:56.00, 60:67.00, 70:79.00, 80:90.00, 90:101.00, 100:113.04},
+    childSchool:  {30:109.00, 40:146.00, 50:182.00, 60:219.00, 70:255.00, 80:292.00, 90:328.00, 100:365.14},
+    spouseAA:     {30:62.00, 40:83.00, 50:105.00, 60:125.00, 70:146.00, 80:166.00, 90:188.00, 100:208.66}
   }
 };
 const ROW_LABELS = {
@@ -63,7 +63,7 @@ const ROW_LABELS = {
   p1: "With 1 parent", p2: "With 2 parents"
 };
 
-/** Estimate monthly VA compensation from the 2026 VA tables.
+/** Estimate monthly VA compensation from the 2027 VA tables.
  * opts: {rating, spouse:bool, spouseAA:bool, parents:0-2, kidsUnder18:int, kidsSchool:int}
  * Returns {total, lines:[{label, amount}], notes:[]} or null when not applicable. */
 function vaComp(opts) {
@@ -73,7 +73,7 @@ function vaComp(opts) {
   if (o.rating === "tdiu") notes.push("TDIU is paid at the 100% rate.");
   if (!r || r < 10) return { total: 0, lines: [], notes: ["A 0% rating is service-connected but not paid."] };
   if (r <= 20) {
-    const amt = VA_RATES_2026.low[r];
+    const amt = VA_RATES_2027.low[r];
     const n = [];
     if (o.spouse || o.parents || o.kidsUnder18 || o.kidsSchool) n.push("At 10% and 20%, VA does not pay a higher rate for dependents.");
     return { total: amt, lines: [{ label: `${r}% basic rate`, amount: amt }], notes: n };
@@ -83,16 +83,16 @@ function vaComp(opts) {
   const sch = Math.max(0, Math.floor(Number(o.kidsSchool) || 0));
   const kids = u18 + sch;
   const rowKey = o.spouse ? (parents ? `spouse${parents}p` : "spouse") : (parents ? `p${parents}` : "alone");
-  const table = u18 > 0 ? VA_RATES_2026.withChild : VA_RATES_2026.noChild;
+  const table = u18 > 0 ? VA_RATES_2027.withChild : VA_RATES_2027.noChild;
   const base = table[rowKey][r];
   const lines = [{ label: `${r}% basic rate — ${ROW_LABELS[rowKey].toLowerCase()}${u18 ? ", 1 child under 18" : ", no children under 18"}`, amount: base }];
   // The basic "with child" rate covers one child. Count an under-18 child first when there is one.
   let addU18 = u18, addSch = sch;
   if (u18 > 0) addU18 -= 1;
   if (kids > 0 && u18 === 0) notes.push("School-age dependent estimate uses the no-child basic rate plus the school-child added amount for each eligible child. Confirm individual eligibility and amounts with VA.");
-  if (addU18 > 0) lines.push({ label: `${addU18} additional child${addU18>1?"ren":""} under 18 × $${VA_RATES_2026.added.childUnder18[r].toFixed(2)}`, amount: addU18 * VA_RATES_2026.added.childUnder18[r] });
-  if (addSch > 0) lines.push({ label: `${addSch} additional child${addSch>1?"ren":""} 18–23 in school × $${VA_RATES_2026.added.childSchool[r].toFixed(2)}`, amount: addSch * VA_RATES_2026.added.childSchool[r] });
-  if (o.spouse && o.spouseAA) lines.push({ label: "Spouse receiving Aid and Attendance", amount: VA_RATES_2026.added.spouseAA[r] });
+  if (addU18 > 0) lines.push({ label: `${addU18} additional child${addU18>1?"ren":""} under 18 × $${VA_RATES_2027.added.childUnder18[r].toFixed(2)}`, amount: addU18 * VA_RATES_2027.added.childUnder18[r] });
+  if (addSch > 0) lines.push({ label: `${addSch} additional child${addSch>1?"ren":""} 18–23 in school × $${VA_RATES_2027.added.childSchool[r].toFixed(2)}`, amount: addSch * VA_RATES_2027.added.childSchool[r] });
+  if (o.spouse && o.spouseAA) lines.push({ label: "Spouse receiving Aid and Attendance", amount: VA_RATES_2027.added.spouseAA[r] });
   const total = Math.round(lines.reduce((s, l) => s + l.amount, 0) * 100) / 100;
   return { total, lines, notes };
 }
@@ -686,4 +686,4 @@ function loadProfile(){ try { return JSON.parse(localStorage.getItem(PROFILE_KEY
 function saveProfile(p){ try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); return true; } catch { return false; } }
 function clearProfile(){ try { localStorage.removeItem(PROFILE_KEY); } catch {} }
 
-if (typeof module !== "undefined") module.exports = { SOURCES, VA_RATES_2026, vaComp, combineValues, roundVA, combinedRating, shiftDate, daysBetween, bddWindow, GI_2026, rateOfPursuit, giMHA, rankBenefits, FEDERAL_BENEFITS, STATE_BENEFITS, STATE_INFO, STATE_VERIFIED };
+if (typeof module !== "undefined") module.exports = { SOURCES, VA_RATES_2027, vaComp, combineValues, roundVA, combinedRating, shiftDate, daysBetween, bddWindow, GI_2026, rateOfPursuit, giMHA, rankBenefits, FEDERAL_BENEFITS, STATE_BENEFITS, STATE_INFO, STATE_VERIFIED };

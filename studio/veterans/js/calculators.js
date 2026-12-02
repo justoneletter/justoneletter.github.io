@@ -15,7 +15,7 @@
     vcOut.innerHTML = `<p class="kpi-label">Estimated monthly payment</p><p class="kpi">${money(res.total)}<small>/mo</small></p>
       <ul class="breakdown">${res.lines.map(l => `<li><span>${esc(l.label)}</span><span>${money(l.amount)}</span></li>`).join("")}<li class="total"><span>Total</span><span>${money(res.total)}</span></li></ul>
       <div class="notes">${res.notes.map(n => alertBox(/^TODO/.test(n) ? "warning" : "info", esc(n))).join("")}</div>
-      <p class="subtle field">2026 rates, effective December 1, 2025. Tax-free. Estimate only.</p>`;
+      <p class="subtle field">2027 rates, effective December 1, 2026. Tax-free. Estimate only.</p>`;
   }
   vc.addEventListener("input", runVC); vc.addEventListener("change", runVC); vc.addEventListener("submit", e => { e.preventDefault(); runVC(); });
   runVC();
