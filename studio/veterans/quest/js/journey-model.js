@@ -16,8 +16,8 @@
     sbp: ["Survivor Benefit Plan", "calculators.html#sbp"],
     education: ["GI Bill housing allowance", "calculators.html#gi-bill"]
   };
-  const CHECKLIST = ["records", "health-assessment", "sbp-election", "leave-move", "dd214-health"];
-  const MILESTONE_IDS = ["tap-early", "tap-latest", "bdd-open", "bdd-close", "separation", "tamp-end"];
+  const CHECKLIST = ["records", "health-assessment", "sbp-election", "leave-move", "dd214-health", "navy-tap-ic", "navy-tap-presep", "navy-tap-core", "navy-tap-track", "navy-crs-itp", "navy-crs-finance", "navy-crs-ebenefits", "navy-crs-continuum", "navy-crs-gap", "navy-crs-resume", "navy-crs-tech", "navy-crs-college"];
+  const MILESTONE_IDS = ["tap-early", "tap-latest", "bdd-open", "bdd-close", "capstone", "separation", "tamp-end"];
   const STATE_NAMES = {
     AL:"Alabama", AK:"Alaska", AZ:"Arizona", AR:"Arkansas", CA:"California", CO:"Colorado", CT:"Connecticut", DE:"Delaware", DC:"District of Columbia", FL:"Florida", GA:"Georgia", HI:"Hawaii", ID:"Idaho", IL:"Illinois", IN:"Indiana", IA:"Iowa", KS:"Kansas", KY:"Kentucky", LA:"Louisiana", ME:"Maine", MD:"Maryland", MA:"Massachusetts", MI:"Michigan", MN:"Minnesota", MS:"Mississippi", MO:"Missouri", MT:"Montana", NE:"Nebraska", NV:"Nevada", NH:"New Hampshire", NJ:"New Jersey", NM:"New Mexico", NY:"New York", NC:"North Carolina", ND:"North Dakota", OH:"Ohio", OK:"Oklahoma", OR:"Oregon", PA:"Pennsylvania", RI:"Rhode Island", SC:"South Carolina", SD:"South Dakota", TN:"Tennessee", TX:"Texas", UT:"Utah", VT:"Vermont", VA:"Virginia", WA:"Washington", WV:"West Virginia", WI:"Wisconsin", WY:"Wyoming", AS:"American Samoa", GU:"Guam", MP:"Northern Mariana Islands", PR:"Puerto Rico", VI:"U.S. Virgin Islands", other:"Another location / previously unspecified"
   };

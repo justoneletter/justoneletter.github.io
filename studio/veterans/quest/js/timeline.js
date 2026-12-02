@@ -7,6 +7,7 @@
     { id:"tap-latest", d: -365, title: "Latest start for preseparation counseling (TAP)", detail: "Usually no later than 365 days before separation or retirement. If unanticipated or certain demobilizations make this infeasible, begin as soon as possible.", src: "usc1142" },
     { id:"bdd-open", d: -180, title: "BDD window opens", detail: "Full-time active duty with a known separation date can file a pre-discharge claim through BDD. Be available for VA exams within 45 days. Special-handling claims may be excluded.", src: "bdd" },
     { id:"bdd-close", d: -90, title: "BDD window closes", detail: "Last day to file through BDD, and the last day to add conditions to an existing BDD claim. After this, file a standard pre-discharge claim.", src: "bdd" },
+    { id:"capstone", d: -90, title: "CAPSTONE must be completed", detail: "Mandatory CAPSTONE event which must be completed no later than 90 days prior to separation to verify you have met Career Readiness Standards (CRS) and received the transition services requested.", src: "navyTap" },
     { id:"separation", d: 0, title: "Separation / retirement day", detail: "Confirm your separation documents, DEERS and health coverage transition.", src: null },
     { id:"tamp-end", d: 180, title: "Estimated TAMP coverage end (if eligible)", detail: "TAMP provides 180 days of coverage after regular TRICARE ends. Confirm the actual start and end dates in DEERS.", src: "tamp" }
   ];
@@ -45,7 +46,11 @@
   modeButton.textContent="Use undated checklist";
   modeButton.addEventListener("click",()=>{if(Journey.timeline("checklist")){out.innerHTML='<p class="alert alert-info">Your undated checklist is active. Mark each task done or not applicable. You can add a date later.</p>';$("#checklist").scrollIntoView({block:"start"});}});
   form.querySelector(".form-actions").append(modeButton);
-  $$("#checklist li").forEach((li,i)=>addMark(li,ATUJourneyModel.CHECKLIST[i],false,li.textContent.trim()));
+  const checkItems = $$("#checklist li[data-check]");
+  if (checkItems.length !== ATUJourneyModel.CHECKLIST.length || checkItems.some((li,i)=>li.dataset.check!==ATUJourneyModel.CHECKLIST[i])) {
+    throw new Error("Checklist markup does not match ATUJourneyModel.CHECKLIST");
+  }
+  checkItems.forEach(li=>addMark(li,li.dataset.check,false,li.textContent.trim()));
   form.addEventListener("submit", e => {
     e.preventDefault();
     const d = form.date.value;
@@ -63,7 +68,7 @@
     const t=s.timeline;
     if(t?.mode==="dated" && (out.dataset.date!==t.date||out.dataset.type!==t.type)){form.date.value=t.date;form.type.value=t.type;build(t.date,t.type);}
     else if(t?.mode!=="dated"&&out.querySelector("[data-milestone]"))out.replaceChildren();
-    $$("#checklist .timeline-mark select").forEach((sel,i)=>{sel.value=s.checklist[ATUJourneyModel.CHECKLIST[i]]||"";sel.closest("li").classList.toggle("milestone-closed",!!sel.value);});
+    $$("#checklist li[data-check]").forEach(li=>{const sel=li.querySelector("select");sel.value=s.checklist[li.dataset.check]||"";li.classList.toggle("milestone-closed",!!sel.value);});
     $$("[data-milestone]",out).forEach(li=>{const sel=li.querySelector("select");sel.value=s.timeline?.marks?.[li.dataset.milestone]||"";sel.disabled=s.timeline?.mode!=="dated";li.classList.toggle("milestone-closed",!!sel.value);});
   });
 })();

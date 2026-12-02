@@ -20,6 +20,7 @@ const SOURCES = {
   giCompare: { title: "VA GI Bill Comparison Tool", url: "https://www.va.gov/education/gi-bill-comparison-tool/" },
   bahLookup: { title: "DoD Defense Travel Management Office — BAH rate lookup", url: "https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/BAH-Rate-Lookup/" },
   usc1142: { title: "10 U.S.C. § 1142 — Preseparation counseling", url: "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title10-section1142&num=0&edition=prelim", reviewed: "2026-11-28" },
+  navyTap: { title: "MyNavy HR — Transition Assistance Program (TAP)", url: "https://www.mynavyhr.navy.mil/Career-Management/Transition/Transition-TAP/", pageUpdated: "November 2, 2026", reviewed: "2026-12-02" },
   tamp: { title: "TRICARE — Transitional Assistance Management Program", url: "https://www.tricare.mil/Plans/SpecialPrograms/TAMP", reviewed: "2026-11-28" },
   dfasRet: { title: "DFAS — Estimate your retired pay", url: "https://www.dfas.mil/RetiredMilitary/plan/estimate/" },
   brs: { title: "DoD — Blended Retirement System", url: "https://militarypay.defense.gov/BlendedRetirement/" },
