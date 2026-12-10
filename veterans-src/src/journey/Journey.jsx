@@ -115,7 +115,7 @@ export function JourneyProvider({ children }) {
 /* Compact header widget (inserted before the theme toggle on every Quest page). */
 export function JourneyHeader() {
   const { snap } = useJourney();
-  return <a id="journey-header" href="index.html#journey" className="journey-header">
+  return <a id="journey-header" href="index.html#journey" className="journey-header" aria-label={"My Journey, " + snap.score + " percent, " + snap.rank}>
     <span className="journey-header-top"><span className="journey-header-label">My Journey</span><strong className="journey-header-value">{snap.score}%</strong></span>
     <progress max="100" value={snap.score} aria-label="Readiness progress"></progress>
     <span className="journey-header-rank">{snap.rank}</span>
