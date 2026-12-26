@@ -708,3 +708,25 @@ body:has(.hero-dawn) .site-header:not(.scrolled) {
     background-attachment: scroll;
   }
 }
+
+/* Float the Liquid Glass nav pill directly over the dark dawn hero (zero white bar above hero) */
+body:has(.hero) .hero {
+  margin-top: calc(var(--header-h) * -1);
+  padding-top: calc(clamp(4.25rem, 11vh, 7.5rem) + var(--header-h));
+}
+.hero .trust {
+  border-top-color: rgba(245, 239, 227, .22);
+}
+.hero .trust-item {
+  color: rgba(241, 245, 249, .86);
+}
+.hero .trust-item strong {
+  color: #f8fafc;
+}
+.hero .trust-item .i {
+  color: #5eead4;
+}
+@media (max-width: 400px) {
+  .brand-name { font-size: .74rem; line-height: 1.15; }
+  .journey-header-top { gap: 4px; }
+}
