@@ -47,7 +47,7 @@ const entryPoints = {};
 for (const v of Object.keys(ROUTES)) for (const p of ROUTES[v]) entryPoints[`${v}-${p}`] = `src/entries/${v}-${p}.jsx`;
 const client = await esbuild.build({ ...common, entryPoints, outdir: APP, format: "esm", splitting: true, minify: true, target: ["es2020"],
   entryNames: "[name]-[hash]", chunkNames: "[name]-[hash]", metafile: true });
-fs.copyFileSync("src/styles/motion.css", path.join(APP, "motion.css"));
+await esbuild.build({ entryPoints: ["src/styles/motion.css"], outfile: path.join(APP, "motion.css"), bundle: true, minify: true, legalComments: "none", logLevel: "warning" });
 const outputs = client.metafile.outputs;
 const rel = f => path.relative(APP, path.resolve(f)).split(path.sep).join("/");
 const entryOut = (v, p) => Object.keys(outputs).find(f => outputs[f].entryPoint === `src/entries/${v}-${p}.jsx`);

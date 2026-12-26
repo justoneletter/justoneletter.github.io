@@ -32,7 +32,7 @@ function Header({ variant, page, mounted }) {
   useEffect(() => {
     if (!theme) return;
     document.documentElement.setAttribute("data-theme", theme);
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = theme === "dark" ? "#070b13" : "#f6f7f9";
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = theme === "dark" ? "#060a14" : "#f3f6fa";
   }, [theme]);
   const setNav = useCallback((v, focusBack) => {
     setOpen(v);
@@ -50,6 +50,31 @@ function Header({ variant, page, mounted }) {
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("click", onDoc); window.removeEventListener("resize", onResize); };
   }, [open, variant]);
   useEffect(() => () => document.body.classList.remove("nav-open"), []);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    let pill = nav.querySelector(".nav-glass-pill");
+    if (!pill) { pill = document.createElement("span"); pill.className = "nav-glass-pill"; pill.setAttribute("aria-hidden", "true"); nav.prepend(pill); }
+    const moveTo = el => {
+      if (!el || window.innerWidth <= 880) { pill.classList.remove("is-ready"); return; }
+      const nr = nav.getBoundingClientRect(), er = el.getBoundingClientRect();
+      if (!er.width) { pill.classList.remove("is-ready"); return; }
+      pill.style.setProperty("--pill-x", (er.left - nr.left) + "px");
+      pill.style.setProperty("--pill-y", (er.top - nr.top) + "px");
+      pill.style.setProperty("--pill-w", er.width + "px");
+      pill.style.setProperty("--pill-h", er.height + "px");
+      pill.classList.add("is-ready");
+    };
+    const active = () => nav.querySelector('a[aria-current="page"]');
+    const sync = () => moveTo(active());
+    sync();
+    const onOver = e => { const a = e.target.closest && e.target.closest("a"); if (a && nav.contains(a)) moveTo(a); };
+    const onLeave = () => sync();
+    nav.addEventListener("pointerover", onOver);
+    nav.addEventListener("pointerleave", onLeave);
+    window.addEventListener("resize", sync);
+    return () => { nav.removeEventListener("pointerover", onOver); nav.removeEventListener("pointerleave", onLeave); window.removeEventListener("resize", sync); };
+  }, [page, variant, mounted]);
 
   const props = prefixed({
     "site-header": cls => ({ className: cls + (scrolled ? " scrolled" : "") }),
