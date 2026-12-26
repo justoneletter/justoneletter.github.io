@@ -2,3 +2,16 @@
 /veterans/privacy   /veterans/#privacy     301
 /rise-and-rebuild/assets/*        /rise-and-rebuild/    301
 /rise-and-rebuild/downloads/*     /rise-and-rebuild/    301
+# Support and privacy pages live at the GitHub Pages root (repo root, not studio/).
+# These send the custom-domain URLs there instead of the homepage fallback.
+/privacy.html                    https://justoneletter.github.io/privacy.html                    301
+/first-love-privacy.html         https://justoneletter.github.io/first-love-privacy.html         301
+/first-love-support.html         https://justoneletter.github.io/first-love-support.html         301
+/together.html                   https://justoneletter.github.io/together.html                   301
+/together-privacy.html           https://justoneletter.github.io/together-privacy.html           301
+/minoya.html                     https://justoneletter.github.io/minoya.html                     301
+/minoya-privacy.html             https://justoneletter.github.io/minoya-privacy.html             301
+/ingredient-q.html               https://justoneletter.github.io/ingredient-q.html               301
+/ingredient-q-privacy.html       https://justoneletter.github.io/ingredient-q-privacy.html       301
+/canticle-karaoke.html           https://justoneletter.github.io/canticle-karaoke.html           301
+/canticle-karaoke-privacy.html   https://justoneletter.github.io/canticle-karaoke-privacy.html   301
