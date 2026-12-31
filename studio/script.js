@@ -30,4 +30,20 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .08 });
   reveals.forEach(item => observer.observe(item));
 } else reveals.forEach(item => item.classList.add('visible'));
-document.getElementById('year').textContent = new Date().getFullYear();
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+const menuToggle = document.querySelector('.mast-toggle');
+const siteNav = document.getElementById('site-nav');
+if (menuToggle && siteNav) {
+  const setOpen = open => {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    siteNav.classList.toggle('is-open', open);
+  };
+  menuToggle.addEventListener('click', () => setOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+}

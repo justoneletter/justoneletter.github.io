@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://just1letter.com/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://just1letter.com/projects</loc>
@@ -19,5 +19,13 @@
   <url>
     <loc>https://just1letter.com/llms.txt</loc>
     <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://just1letter.com/veterans/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://just1letter.com/veterans/quest/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
